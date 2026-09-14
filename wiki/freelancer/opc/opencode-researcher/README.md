@@ -1,4 +1,4 @@
-# OPC / nim-researcher
+# OPC / opencode-researcher
 
 **Role:** Large-scale research MoA; research-advisory output
 

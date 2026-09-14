@@ -13,6 +13,10 @@ This project uses SemVer-style versioning during Open Beta.
 - Keep smoke / regression / trial assets under `dev/` (developer-only).
 - Keep the active mainline single-agent / agent-agnostic.
 
+### Notes (2026-09-14 OPC profile rename)
+
+- **Renamed (2026-09-14)**: `wiki/freelancer/opc/nim-researcher/` → `wiki/freelancer/opc/opencode-researcher/` to follow the deploy repo rename (MoA reference provider Nvidia NIM → OpenCode Go). This entry supersedes the v0.7.5 "nim-researcher" wording in the OPC 8-role list.
+
 ### Notes (P3 wiring correction, 2026-08-15)
 
 - **Deprecated (2026-08-15)**: the legacy `bin/hermes-runes` CLI. `forge` / `evoke` / `inscribe` and the unimplemented `probe` targets (`indexes`, `links`, `objectives`, `metadata`, `lock`, `retrieval`, `context`) are M15.3 stubs and must not be used as the write/index path. P0 write path = `tools/importer/forge.py` (via `bin/hermes-forge` / `bin/hermes-agent-propose-memory`); read = `tools/runes_shield/`. `decipher` + `probe policy` remain supported diagnostics.
