@@ -54,3 +54,13 @@ DETAILS: <summary>
 TYPE: POLICY_UPDATE
 PATH: wiki/_system/
 DETAILS: Initial P0 governance policy baseline created.
+
+[2026-12-06 11:17 +08:00]
+TYPE: PROMOTE
+PATH: wiki/freelancer/operating-style.md
+DETAILS: Promote approved forge proposal forge-20261206-014805-d0431040 (v0.23.6 operational rules R1-R6) into operating-style.md. Manual promote per wiki-operation-policy (promote tooling Reserved/P1); user-approved via Lark 2026-12-06.
+
+[2026-12-06 11:17 +08:00]
+TYPE: PROMOTE
+PATH: wiki/freelancer/services.md, wiki/freelancer/local-environment.md
+DETAILS: Promote approved forge proposal forge-20261206-014805-10aa84a6 (platform toolset pitfalls + compression routing final state -> services.md; component locations -> local-environment.md). Manual promote per wiki-operation-policy (promote tooling Reserved/P1); user-approved via Lark 2026-12-06.
