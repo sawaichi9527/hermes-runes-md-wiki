@@ -64,3 +64,8 @@ DETAILS: Promote approved forge proposal forge-20261206-014805-d0431040 (v0.23.6
 TYPE: PROMOTE
 PATH: wiki/freelancer/services.md, wiki/freelancer/local-environment.md
 DETAILS: Promote approved forge proposal forge-20261206-014805-10aa84a6 (platform toolset pitfalls + compression routing final state -> services.md; component locations -> local-environment.md). Manual promote per wiki-operation-policy (promote tooling Reserved/P1); user-approved via Lark 2026-12-06.
+
+[2026-12-06 16:15 +0800]
+TYPE: POLICY_UPDATE
+PATH: wiki/_system/runes_shield_contract.md
+DETAILS: Codify promote exception (manual elevate) per 2026-12-06 operations audit of runes-holder runs: valid only with user approval + one-time token + change-history entry + inbox promoted markers + sanitize scan; self-expires when forge.py promote ships. Companion updates outside repo: runes-holder SOUL.md (promote exception + shell channel rule), hermes-runes-wiki skill v1.1.0.

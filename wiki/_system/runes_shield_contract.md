@@ -72,6 +72,18 @@ operation manifest             -> var/operations/<op_id>.json  (per operation)
 
 The legacy `bin/hermes-runes` CLI is **deprecated**. Its `forge` / `evoke` / `inscribe` subcommands and the unimplemented `probe` targets (`indexes`, `links`, `objectives`, `metadata`, `lock`, `retrieval`, `context`) are M15.3 stubs and must NOT be used as the write/index path. Use the P0 wrappers instead: `tools/importer/forge.py` (create-flat|approve|reject, via `bin/hermes-forge` / `bin/hermes-agent-propose-memory`) and the read-only `tools/runes_shield/` tools. The `decipher` and `probe policy` subcommands remain supported for diagnostics.
 
+### Promote Exception — Manual Elevate (codified 2026-12-06)
+
+`forge.py` covers create-flat|approve|reject only; **promote has no wrapper yet** (P1 gap). Because the P0 write boundary (`write_guard.py`) only admits `wiki/<project>/forge-inbox/*.md`, promoting an approved proposal into canonical body files structurally cannot go through the controlled write surface. Until `forge.py promote` ships, manual elevate is the sanctioned exception, valid only when ALL of the following hold:
+
+1. Explicit user approval (via Lark) carried in the coordinator brief, citing precedent commits `64cf7ff` / `fa15766`.
+2. A one-time symbolic token (`R-<ts>-<4hex>`) issued by secretary, presented in the handoff, single-use; recorded ONLY in the commit message (fd62d77 convention), never inside any wiki file.
+3. A `PROMOTE` event appended to `wiki/_system/change-history.md` (TYPE/PATH/DETAILS format).
+4. The source inbox draft's frontmatter marked `promoted: true` + `promoted_at` + `promoted_to` pointer.
+5. SANITIZE scan before push (no LAN IPs, no secrets; placeholders preserved).
+
+This exception self-expires when `forge.py promote` lands; promote then becomes a governed wrapper operation (operation manifest + file lock + token-gated write_guard body-write mode).
+
 ---
 
 ## Supported P0 Interaction Classes
