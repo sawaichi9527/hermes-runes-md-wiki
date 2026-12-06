@@ -69,3 +69,8 @@ DETAILS: Promote approved forge proposal forge-20261206-014805-10aa84a6 (platfor
 TYPE: POLICY_UPDATE
 PATH: wiki/_system/runes_shield_contract.md
 DETAILS: Codify promote exception (manual elevate) per 2026-12-06 operations audit of runes-holder runs: valid only with user approval + one-time token + change-history entry + inbox promoted markers + sanitize scan; self-expires when forge.py promote ships. Companion updates outside repo: runes-holder SOUL.md (promote exception + shell channel rule), hermes-runes-wiki skill v1.1.0.
+
+[2026-12-06 17:00 +0800]
+TYPE: POLICY_UPDATE
+PATH: wiki/_system/runes_shield_contract.md
+DETAILS: Expire promote exception (manual elevate): forge.py promote wrapper shipped (commit a787f16) — token-gated body write, operation manifest, file lock; controlled write surface now create-flat|approve|reject|promote. Precedent: fa15766 / 5a98506; shield contract self-expiry clause.

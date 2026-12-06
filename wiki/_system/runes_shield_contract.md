@@ -57,7 +57,7 @@ Runes Shield exposes two separate agent-facing surfaces:
 
 1. **Read / discovery surface** (`tools/runes_shield/runes_shield_tool_index.json` + `runes_shield_invocation.py`): the allowlisted read-only tools (`proposal_registry.*`, `proposal_review_queue.*`, governance reads). `write: false` everywhere. These read `tools/runes_shield/fixtures/` and `tools/runes_shield/drafts/`, which are **test surfaces** — not the real proposal lifecycle.
 
-2. **Controlled write surface** (`tools/importer/forge.py` create-flat|approve|reject, wrapped by `bin/hermes-forge` / `bin/hermes-agent-propose-memory`): the real governed write path. Governed by `tools/importer/write_guard.py` — only `wiki/<project>/forge-inbox/*.md` is writable (P0 boundary), every write/approve/reject logs an operation manifest under `var/operations/`, and a file lock serializes writes. This surface is intentionally NOT in the read-only tool index.
+2. **Controlled write surface** (`tools/importer/forge.py` create-flat|approve|reject|promote, wrapped by `bin/hermes-forge` / `bin/hermes-agent-propose-memory`): the real governed write path. Governed by `tools/importer/write_guard.py` — only `wiki/<project>/forge-inbox/*.md` is writable (P0 boundary), every write/approve/reject logs an operation manifest under `var/operations/`, and a file lock serializes writes. This surface is intentionally NOT in the read-only tool index.
 
 Real proposal lifecycle (source of truth):
 
@@ -65,14 +65,17 @@ Real proposal lifecycle (source of truth):
 forge.py create-flat --write   -> wiki/<project>/forge-inbox/<slug>-<op>.md  (status: draft)
 forge.py approve               -> status: draft -> approved
 forge.py reject                -> status: draft -> rejected  (+ reject_reason)
+forge.py promote               -> elevate approved proposal body into wiki/<project>/<target>.md (token-gated)
 operation manifest             -> var/operations/<op_id>.json  (per operation)
 ```
 
 `proposal_registry` / `proposal_review_queue` / `proposal_draft_store` inspect fixtures/drafts for validation and queue demos; they do not read `forge-inbox/`. Agents that need to track real proposals must read the forge-inbox files + operation manifests through the forge wrappers.
 
-The legacy `bin/hermes-runes` CLI is **deprecated**. Its `forge` / `evoke` / `inscribe` subcommands and the unimplemented `probe` targets (`indexes`, `links`, `objectives`, `metadata`, `lock`, `retrieval`, `context`) are M15.3 stubs and must NOT be used as the write/index path. Use the P0 wrappers instead: `tools/importer/forge.py` (create-flat|approve|reject, via `bin/hermes-forge` / `bin/hermes-agent-propose-memory`) and the read-only `tools/runes_shield/` tools. The `decipher` and `probe policy` subcommands remain supported for diagnostics.
+The legacy `bin/hermes-runes` CLI is **deprecated**. Its `forge` / `evoke` / `inscribe` subcommands and the unimplemented `probe` targets (`indexes`, `links`, `objectives`, `metadata`, `lock`, `retrieval`, `context`) are M15.3 stubs and must NOT be used as the write/index path. Use the P0 wrappers instead: `tools/importer/forge.py` (create-flat|approve|reject|promote, via `bin/hermes-forge` / `bin/hermes-agent-propose-memory`) and the read-only `tools/runes_shield/` tools. The `decipher` and `probe policy` subcommands remain supported for diagnostics.
 
 ### Promote Exception — Manual Elevate (codified 2026-12-06)
+
+**Status: EXPIRED (2026-12-06)** — forge.py promote shipped; promote is now a governed wrapper operation (operation manifest + file lock + token-gated write). The manual-elevate exception below applied only before this expiry.
 
 `forge.py` covers create-flat|approve|reject only; **promote has no wrapper yet** (P1 gap). Because the P0 write boundary (`write_guard.py`) only admits `wiki/<project>/forge-inbox/*.md`, promoting an approved proposal into canonical body files structurally cannot go through the controlled write surface. Until `forge.py promote` ships, manual elevate is the sanctioned exception, valid only when ALL of the following hold:
 
@@ -82,7 +85,7 @@ The legacy `bin/hermes-runes` CLI is **deprecated**. Its `forge` / `evoke` / `in
 4. The source inbox draft's frontmatter marked `promoted: true` + `promoted_at` + `promoted_to` pointer.
 5. SANITIZE scan before push (no LAN IPs, no secrets; placeholders preserved).
 
-This exception self-expires when `forge.py promote` lands; promote then becomes a governed wrapper operation (operation manifest + file lock + token-gated write_guard body-write mode).
+This exception self-expired when `forge.py promote` landed (2026-12-06); promote is now a governed wrapper operation (operation manifest + file lock + token-gated write_guard body-write mode).
 
 ---
 
