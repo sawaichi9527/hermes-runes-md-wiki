@@ -76,3 +76,37 @@ def assert_p0_write_allowed(root: Path, target: Path, project: str) -> Path:
         raise WriteGuardError(f"P0 write denied: only .md files allowed; target={target}")
 
     return target
+
+
+def assert_promote_write_allowed(root: Path, target: Path, project: str) -> Path:
+    """Promote-mode write guard.
+
+    Allows writes to:
+    - any .md file under ``wiki/<project>/`` (any depth, forge-inbox included,
+      because draft frontmatter marking is also a governed write), or
+    - ``wiki/_system/change-history.md`` exactly.
+    """
+    root = root.resolve()
+    target = ensure_inside_root(root, target)
+
+    if target.suffix != ".md":
+        raise WriteGuardError(
+            f"promote write denied: only .md files allowed; target={target}"
+        )
+
+    change_history = (root / "wiki" / "_system" / "change-history.md").resolve()
+
+    if target == change_history:
+        return target
+
+    project_dir = (root / "wiki" / project).resolve()
+
+    try:
+        target.relative_to(project_dir)
+    except ValueError as exc:
+        raise WriteGuardError(
+            f"promote write denied: target must be under wiki/{project}/ or "
+            f"wiki/_system/change-history.md; target={target}"
+        ) from exc
+
+    return target

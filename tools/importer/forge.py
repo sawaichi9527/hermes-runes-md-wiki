@@ -14,6 +14,7 @@ COMMANDS = {
     "create-flat": SCRIPT_DIR / "forge_create_flat.py",
     "approve": SCRIPT_DIR / "forge_approve.py",
     "reject": SCRIPT_DIR / "forge_reject.py",
+    "promote": SCRIPT_DIR / "forge_promote.py",
 }
 
 
@@ -21,11 +22,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="Hermes Forge P0 CLI wrapper",
         usage=(
-            "forge.py {create-flat,approve,reject} [args...]\n\n"
+            "forge.py {create-flat,approve,reject,promote} [args...]\n\n"
             "Examples:\n"
             "  forge.py create-flat --project freelancer --title 'Note' --dry-run --json\n"
             "  forge.py approve --path wiki/freelancer/forge-inbox/example.md --json\n"
-            "  forge.py reject --path wiki/freelancer/forge-inbox/example.md --reason 'not needed' --json"
+            "  forge.py reject --path wiki/freelancer/forge-inbox/example.md --reason 'not needed' --json\n"
+            "  forge.py promote --path wiki/freelancer/forge-inbox/example.md --to wiki/freelancer/notes.md --token *** --json"
         ),
         formatter_class=argparse.RawTextHelpFormatter,
     )
