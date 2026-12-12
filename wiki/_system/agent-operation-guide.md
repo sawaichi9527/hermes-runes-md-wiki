@@ -36,14 +36,17 @@ Hermes Agent should treat:
 
 1. current user instruction
 2. current conversation
-3. Hermes Agent runtime/native memory
-4. Hermes Runes MD Wiki
-5. third-party RAG / notes / Obsidian
-6. web/external sources
+3. Hermes Agent runtime/native memory (profile-local; non-canonical)
+4. Hermes Runes MD Wiki (canonical governed evidence)
+5. OpenViking (shared episodic experience; non-canonical; replaceable provider)
+6. third-party RAG / notes / Obsidian
+7. web/external sources
 
 as separate evidence layers.
 
-Hermes Runes should normally be the primary governed personal memory source.
+Hermes Runes is the primary governed canonical memory source. OpenViking is an episodic/experience layer: useful for task lessons, but not canonical; when it conflicts with Runes, Runes wins and the OV entry is marked superseded.
+
+The episodic provider is replaceable (Plur previously; OpenViking currently). Hermes Agent must not treat the current provider name as permanent architecture.
 
 Third-party RAG / notes / Obsidian are auxiliary, explicit-use, comparison, or import-candidate sources.
 
@@ -162,3 +165,4 @@ Hermes Agent should not:
 ## Change Log
 
 - 2026-06-01: Initial Hermes Agent operation guide.
+- 2026-12-13: Add OpenViking episodic layer and provider abstraction.

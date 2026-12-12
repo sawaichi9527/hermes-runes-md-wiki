@@ -74,3 +74,8 @@ DETAILS: Codify promote exception (manual elevate) per 2026-12-06 operations aud
 TYPE: POLICY_UPDATE
 PATH: wiki/_system/runes_shield_contract.md
 DETAILS: Expire promote exception (manual elevate): forge.py promote wrapper shipped (commit a787f16) — token-gated body write, operation manifest, file lock; controlled write surface now create-flat|approve|reject|promote. Precedent: fa15766 / 5a98506; shield contract self-expiry clause.
+
+[2026-12-13 06:00 +08:00]
+TYPE: POLICY_UPDATE
+PATH: wiki/_system/source-priority.md, wiki/_system/memory-policy.md, wiki/_system/agent-operation-guide.md, wiki/_system/runes_agent_guidance.md, wiki/_system/access-boundary.md, wiki/freelancer/decisions.md, wiki/freelancer/local-environment.md, wiki/freelancer/services.md, wiki/freelancer/operating-style.md, wiki/freelancer/opc/*/README.md
+DETAILS: Owner-authorized direct architecture recalibration (normally governed via runes-holder): native memory / OpenViking episodic (replaceable provider) / Runes canonical; remove Plur; 4+2 Gufo slot wording; native-gating and cron routing; per-role memory/workflow boundaries. Source edits made directly under explicit owner authorization for this recalibration; normal governed-write boundary remains unchanged.

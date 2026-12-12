@@ -61,6 +61,7 @@ long-term-objectives.md
 services.md
 decisions.md
 forge-inbox/
+opc/<role>/README.md   # optional OPC per-role namespace
 ```
 
 Fresh workspaces should start minimal and grow through governed review.

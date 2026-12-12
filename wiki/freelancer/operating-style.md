@@ -15,7 +15,7 @@ Status: approved
 
 ### 關聯
 - 實作：secretary SOUL 語言政策 + 交付檢查鍊
-- 經驗卡：PLUR-MIG-14（plur→OV）
+- 經驗卡：OV（Plur→OpenViking migration；OV 是 episodic layer，Runes 才是 canonical）
 - 閘門機制：kanban-dispatch §8 繁中閘門
 
 ## Hermes-Agent 操作規則（v0.23.6 R1–R6）

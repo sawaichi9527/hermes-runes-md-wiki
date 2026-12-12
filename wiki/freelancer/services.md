@@ -17,13 +17,14 @@ Do not store real secrets, tokens, passwords, or private service credentials.
 ### 定向情報推送 (job_id: 91d908e7d563)
 
 - **類型**：定時情報掃描與推送（cron job）
-- **頻率**：每 1 小時
-- **狀態**：active
+- **頻率**：每 90 分鐘
+- **狀態**：active（2026-12-13 校正）
 - **建立日期**：2026-06-17
-- **掃描範圍**：AI Agent、Hermes Agent、MCP、CLI 工具、本地 LLM、LM Studio / llama.cpp / Vulkan 推理、自動化工具、開源專案、Lark/Feishu 工具鏈、RAG/memory、SQA/測試自動化、3D STL/FDM 列印 AI 工具、RSS 訂閱清單
+- **掃描範圍**：HN front page、RSS、llama.cpp / MCP SDK / Ollama releases（由 coordinator→researcher 執行）
+- **路由**：`[cron-route: coordinator]`；secretary 只建 P、不自己掃描；watchlist 命中再建 P2 深研
 - **推送規則**：每次只推一件最值得知道的事；沒有值得推的完全靜默（不發「今日無重大變化」）；不重複 seen_items 事件；深夜非緊急不吵
 - **狀態追蹤**：~/.hermes/cron/output/定向情報推送-state.json（run_count / pushed_count / elapsed / tools_used / seen_items）
-- **交付目標**：回傳至當前 Feishu 對話（origin）
+- **交付目標**：P/M notify 回報至 Feishu；watchlist 未命中時由 secretary 推送一則
 
 ---
 
@@ -72,11 +73,11 @@ Status: approved（2026-12-06 自 forge-inbox 提案 elevate；提案 forge-2026
 Status: approved（2026-12-06 自 forge-inbox 提案 elevate；提案 forge-20261206-014805-10aa84a6）
 
 - **本地 compactor 已移除**：`llama-vk-compactor`（Qwen3.5-4B @ `127.0.0.1:1936`，ctx 32768）與其 2.6 GB 模型都已移除；本機 llama 完全不參與壓縮。
-- **路由**：`auxiliary.compression.provider: main`、`timeout: 300`。`main` = 跟隨該 profile 自己的主模型（不是跟隨 default）。8 個 profile 已統一（2026-12-05 22:44）：aeon-builder → `aeon`（專機）；opencode-researcher → `deepseek-v4.1-flash`（opencode-go）；其餘 6 個 → `qwen4-35b-a3b-abliterated-ud` @ `http://<LOCAL_LLM_HOST>:1234/v1`。
+- **路由**：`auxiliary.compression.provider: main`、`timeout: 300`。`main` = 跟隨該 profile 自己的主模型（不是跟隨 default）。2026-12-13 現況：aeon-builder → `aeon`（DGX）；opencode-researcher → `deepseek-v4.1-flash`（opencode-go 雲端）；其餘 6 個 → `gufo-35b` @ LiteLLM `http://<LAN-IP>:1235/v1`。
 - **比例門檻**：`threshold: 0.75`（= 512K 以下視窗的強制地板）；`threshold_tokens` 已移除（null = 純比例）。
-- **觸發點**：196,608 tokens = 262,144 × 0.75（無輸出保留時）；若預留 32,768 輸出，則 (262,144 − 32,768) × 0.75 = 172,032。
+- **觸發點**：名目 393,216 = 524,288 × 0.75；實際 trigger 會扣掉 `max_tokens`：64K → 344,064、32K → 368,640。
 - **`provider: main` 的好處**：換主模型時壓縮的執行模型自動跟著換，不需要再單獨改一次。
-- **驗證狀態：尚未實測** —— 門檻高達 196,608 tokens，目前沒有 session 累積到那個長度；`~/.hermes/compaction-metrics.jsonl` 最後一筆仍是 `2026-11-30`、`backend: "compactor-4B(local)"`（舊服務紀錄）。觸發後該檔的 `backend` 欄位應變成主模型的識別字串；若日誌出現 `Falling back to main model ... for compression`，代表 auxiliary 路由仍有問題。
+- **驗證狀態：尚未實測** —— 門檻高達 344,064／368,640 tokens，目前沒有 session 累積到那個長度；`~/.hermes/compaction-metrics.jsonl` 最後一筆仍是 `2026-11-30`、`backend: "compactor-4B(local)"`（舊服務紀錄）。觸發後該檔的 `backend` 欄位應變成主模型的識別字串；若日誌出現 `Falling back to main model ... for compression`，代表 auxiliary 路由仍有問題。
 - 若日後覺得壓縮拖慢對話：把 `auxiliary.compression` 指向一個專用端點（例如本地 1935），而不是改回 `provider: main` 或其他 provider。
 
 ### 關聯

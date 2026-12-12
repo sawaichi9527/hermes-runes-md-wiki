@@ -12,6 +12,28 @@ Do not store passwords, API keys, tokens, private keys, database credentials, or
 
 ---
 
+## 現況（2026-12-13 校正）
+
+> 以下為現行架構；下方「v0.23.6 維護產物」保留為歷史記錄。
+
+| 項目 | 現值 |
+|---|---|
+| Hermes | v1.0.0（`2e0157dd93`） |
+| 主模型 | `gufo-35b` @ LiteLLM `http://<LAN-IP>:1235/v1` |
+| Context | `524288` |
+| Gufo 35b | 6 sessions × 524,288；`MAX_TOKENS=131072`；MTP；reasoning low |
+| Gufo 27b | 1 × 262,144；**按需**，不隨 `service up` 啟動 |
+| 基本 slot | S1 secretary、S2 coordinator、S3–S4 leaf（上限 2） |
+| 溢出 slot | S5–S6：例外／4 slot 滿載時的原生壓縮 |
+| Kanban | `max_in_progress=3`；leaf `per_profile=2`；coordinator/secretary 1；`children=1`；tick 30 |
+| max_tokens | 多數 profile 65,536；runes-holder/aeon-builder 32,768；opencode 65,536 |
+| 壓縮 | `threshold=0.75`；executor 寫死 4（不可主動控制） |
+| Cron | secretary 6 active；default/global 只有 no-agent watchdog |
+
+**記憶體**：35b 6×512K 峰值 77.1 GiB GTT；+27b 常駐 105.6 GiB、MemAvail 4.1 GiB → 27b 不常駐。
+
+---
+
 ## 元件位置（v0.23.6 維護產物，2026-12-05）
 
 Status: approved（2026-12-06 自 forge-inbox 提案 elevate；提案 forge-20261206-014805-10aa84a6）

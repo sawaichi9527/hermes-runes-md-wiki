@@ -4,7 +4,7 @@ Status: P0 baseline
 
 ## Purpose
 
-This document defines the relationship between Hermes Agent memory, Hermes Runes MD Wiki, third-party RAG, notes, and external sources.
+This document defines the relationship between Hermes Agent memory, OpenViking, Hermes Runes MD Wiki, third-party RAG, notes, and external sources.
 
 ## Memory Layers
 
@@ -22,7 +22,20 @@ Hermes Agent native memory may store:
 - short summaries
 - routing habits
 
-Native memory is not the canonical long-term source-of-truth for governed project knowledge.
+Native memory is profile-local and is not the canonical long-term source-of-truth for governed project knowledge.
+
+### OpenViking (episodic / experience layer)
+
+OpenViking is the shared episodic/experience layer between native memory/Kanban and Runes.
+
+It may store:
+
+- task experience cards
+- lessons learned
+- decisions-in-progress
+- cross-profile operational knowledge
+
+It is **evidence, not canonical truth**. Entries may decay, be superseded, or conflict. The provider is replaceable: Plur previously occupied this role; OpenViking currently implements it; another provider may replace it behind the same conceptual contract.
 
 ### Hermes Runes MD Wiki
 
@@ -91,12 +104,29 @@ needs-review
 
 Hermes Agent should treat draft, inferred, superseded, and archived memory with caution.
 
+OpenViking entries are episodic by default; they are not `active` canonical memory merely because they were recalled.
+
 ## Conflict Rule
 
 If active memory conflicts with other active memory or external sources, Hermes Runes should expose the conflict as evidence.
 
 Hermes Agent must perform final comparison and may ask the user for resolution.
 
+When OpenViking conflicts with Runes, Runes wins and the OV entry is marked superseded.
+
+## Provider Abstraction
+
+The episodic layer is replaceable. Its contract is:
+
+```text
+recall(query, scope) -> evidence with provenance
+remember(entry)      -> id
+forget(id)           -> status
+```
+
+OpenViking's `viking_*` tools are the current adapter. Native memory is profile-local; Runes is canonical; the episodic provider must not become a hidden canonical store.
+
 ## Change Log
 
 - 2026-06-01: Initial memory policy.
+- 2026-12-13: Add OpenViking episodic layer and provider abstraction; clarify canonical vs episodic.

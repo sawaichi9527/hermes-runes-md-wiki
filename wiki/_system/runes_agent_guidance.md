@@ -46,6 +46,13 @@ The human user remains responsible for:
 
 ---
 
+## OpenViking vs Runes
+
+- OpenViking is the shared **episodic/experience** layer (task lessons, decisions-in-progress). It is evidence, not canonical; entries may decay or conflict.
+- Hermes Runes is the **canonical** long-term KB. Only durable, approved decisions should be promoted here.
+- Do not propose raw OpenViking task noise into Runes. If an OV lesson becomes a durable decision, route it through the normal governed proposal flow.
+- If OV conflicts with Runes, Runes wins and the OV entry is marked superseded.
+
 ## When Hermes-agent Should Offer Runes
 
 Hermes-agent should consider offering Runes when the user provides or confirms durable knowledge.

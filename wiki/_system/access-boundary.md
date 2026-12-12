@@ -91,3 +91,4 @@ Hermes Agent should request governed `forge` operations.
 ## Change Log
 
 - 2026-06-01: Initial access boundary policy.
+- 2026-12-13: One-time owner-authorized architecture recalibration direct edit; normal governed-write boundary unchanged.
