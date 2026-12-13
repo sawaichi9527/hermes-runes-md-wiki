@@ -23,7 +23,7 @@ Do not store real secrets, tokens, passwords, or private service credentials.
 - **掃描範圍**：HN front page、RSS、llama.cpp / MCP SDK / Ollama releases（由 coordinator→researcher 執行）
 - **路由**：`[cron-route: coordinator]`；secretary 只建 P、不自己掃描；watchlist 命中再建 P2 深研
 - **推送規則**：每次只推一件最值得知道的事；沒有值得推的完全靜默（不發「今日無重大變化」）；不重複 seen_items 事件；深夜非緊急不吵
-- **狀態追蹤**：~/.hermes/cron/output/定向情報推送-state.json（run_count / pushed_count / elapsed / tools_used / seen_items）
+- **狀態追蹤**：`/home/eye/workspace-hermes/cron/jobs/91d908e7d563/state/state.json`（run_count / pushed_count / elapsed / tools_used / seen_items）；已推台账同目錄 `pushed_items.json`
 - **交付目標**：P/M notify 回報至 Feishu；watchlist 未命中時由 secretary 推送一則
 
 ---
