@@ -87,3 +87,7 @@ DETAILS: Owner-authorized direct cleanup after workspace rename (`/home/eye/herm
 TYPE: POLICY_UPDATE
 PATH: wiki/freelancer/services.md
 DETAILS: Owner-authorized direct cleanup: document the dedicated `runes-memory-postgres` (PG18.7 + pgvector 0.8.7, :5433) and bge-m3 1024-d embedding path. This closes the gap where Runes' current retrieval backend was not represented in the canonical services page; no secret values recorded.
+[2026-12-13 12:25 +0800]
+TYPE: POLICY_UPDATE
+PATH: wiki/freelancer/local-environment.md
+DETAILS: Hermes Agent updated v1.0.0 -> v1.0.3 (0d1146454c). Feishu left core; secretary now uses official `feishu` plugin 2.0.1, with feishu_doc/feishu_drive provided natively on the Feishu platform. Gateway/Lark/cron verified after restart.

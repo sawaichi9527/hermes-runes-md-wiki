@@ -18,7 +18,7 @@ Do not store passwords, API keys, tokens, private keys, database credentials, or
 
 | 項目 | 現值 |
 |---|---|
-| Hermes | v1.0.0（`2e0157dd93`） |
+| Hermes | v1.0.3（`0d1146454c`） |
 | 主模型 | `gufo-35b` @ LiteLLM `http://<LAN-IP>:1235/v1` |
 | Context | `524288` |
 | Gufo 35b | 6 sessions × 524,288；`MAX_TOKENS=131072`；MTP；reasoning low |
