@@ -31,10 +31,12 @@ Use short dated entries with context, decision, rationale, and impact.
 **Status:** approved
 
 **Decision:**
-- coordinator 採 dispatch-and-exit：P（派工）→ W（worker）→ M（gated merge）；P 完成即退出，不輪詢。
-- W 失敗由 watchdog 建復原卡 R，coordinator 在 M 被 promote 後才 merge。
+- coordinator 採 dispatch-and-exit：P（任務派發）→ W（工作執行）→ M（合併驗收）；P 完成即退出，不輪詢。
+- W（工作執行）失敗由 watchdog 建 R（故障恢復）卡，coordinator 在 M（合併驗收）被 promote 後才 merge。
 - cron 全部由 secretary 管理；預設 `[cron-route: coordinator]`，只建 P、不自己做研究；只有明確 direct 的 job 才由 secretary 處理。
-- 情報/Forge 掃描走 coordinator→researcher；watchlist 命中再建 P2 深研。
+- 情報/Forge 掃描走 coordinator→researcher；watchlist 命中再建 P2（任務派發）深研。
+
+**固定命名：** P（任務派發）、W（工作執行）、M（合併驗收）、R（故障恢復）；狀態另寫 `running` / `gated` / `done` / `blocked`。首次出現用全名，同段後續可簡寫。
 
 **Impact:** coordinator/secretary SOUL 的舊輪詢、`per_profile=1`、CLI 建卡段落需同步。
 

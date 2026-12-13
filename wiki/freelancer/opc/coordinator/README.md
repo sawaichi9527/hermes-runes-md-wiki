@@ -13,4 +13,4 @@
 - OpenViking: shared episodic/experience layer; evidence, not canonical; provider replaceable.
 - Hermes Runes: canonical governed KB; only through runes-holder + human approval.
 
-**Workflow:** coordinator dispatch-and-exit P/W/M; workers complete with artifacts (or block), never poll or silently exit.
+**Workflow:** coordinator dispatch-and-exit P（任務派發）/W（工作執行）/M（合併驗收）; workers complete with artifacts (or block), never poll or silently exit. Failure recovery uses R（故障恢復）.
