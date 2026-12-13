@@ -95,6 +95,10 @@ Reference backend guide:
 docs/reference-postgres-backend.md
 ```
 
+For the current Freelancer host the dedicated stack is `runes-memory-postgres` (PostgreSQL 18.7 + pgvector 0.8.7, `127.0.0.1:5433`). PG18+ images require the volume at `/var/lib/postgresql`, **not** `/var/lib/postgresql/data`; see the PG18 cutover lesson.
+
+`bin/hermes-backend-check` and `bin/hermes-memory-migrate` default to this stack; `tools/importer/.env` is loaded after the shell environment, so keep its `HERMES_MEMORY_DATABASE_URL` in sync.
+
 ---
 
 ## Default Backend Discovery
@@ -102,19 +106,19 @@ docs/reference-postgres-backend.md
 For the Freelancer reference host, first check:
 
 ```text
-/home/eye/docker-stacks/hermes-memory-postgres
+/home/eye/docker-stacks/runes-memory-postgres
 ```
 
 For generic local deployments, the expected default is:
 
 ```text
-~/docker-stacks/hermes-memory-postgres
+~/docker-stacks/runes-memory-postgres
 ```
 
 Agents may use this override when provided:
 
 ```bash
-export HERMES_POSTGRES_STACK=/path/to/hermes-memory-postgres
+export HERMES_POSTGRES_STACK=/path/to/runes-memory-postgres
 ```
 
 If the backend stack exists, inspect and verify it. Do not recreate it.
