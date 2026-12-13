@@ -102,16 +102,16 @@ The P0 reference service uses:
 
 ```yaml
 services:
-  postgres:
-    image: pgvector/pgvector:0.8.2-pg17-bookworm
+  runes-memory-postgres:
+    image: pgvector/pgvector:0.8.7-pg18-trixie
     container_name: runes-memory-postgres
     restart: unless-stopped
     env_file:
       - .env
     ports:
-      - "127.0.0.1:${POSTGRES_PORT}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
     volumes:
-      - runes-memory-postgres-data:/var/lib/postgresql/data
+      - runes-memory-pgdata:/var/lib/postgresql
       - ./init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
@@ -120,10 +120,10 @@ services:
       retries: 5
 
 volumes:
-  runes-memory-postgres-data:
+  runes-memory-pgdata:
 ```
 
-The service name is `postgres` and the expected container name is `runes-memory-postgres`.
+The service name and container name are `runes-memory-postgres`. For PostgreSQL 18+, the data mount must be `/var/lib/postgresql`, not `/var/lib/postgresql/data`.
 
 ---
 
