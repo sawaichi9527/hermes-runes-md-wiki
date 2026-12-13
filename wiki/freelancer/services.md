@@ -94,9 +94,9 @@ Status: active
 | 項目 | 現值 |
 |---|---|
 | Service / container | `runes-memory-postgres` |
-| Image | `pgvector/pgvector:0.8.7-pg18-trixie` |
+| Image | `pgvector/pgvector:1.0.0-pg18-trixie` |
 | PostgreSQL | 18.7 |
-| pgvector | 0.8.7 |
+| pgvector | 1.0.0（2026-12-13 升級） |
 | DB / user | `runes_memory` / `runes` |
 | Host port | `127.0.0.1:5433` |
 | Volume | `runes-memory-pgdata`；PG18+ 掛 `/var/lib/postgresql`，不是舊的 `/data` |
@@ -108,3 +108,22 @@ Status: active
 - 換 embedding 模型時 `vector(N)` 必須同步；維度變更需重新 embed 所有 chunks。
 - 運維：`bin/hermes-memory-migrate` → `tools/importer/importer.py` → `bin/hermes-memory-smoke`；smoke 的 M10/M20.4 fixture SKIP 不是 failure。
 - 舊 `hermes-memory-postgres` / `hermes_memory` 已淘汰，勿再使用。
+
+---
+
+## Docker 服務版本（2026-12-13 升級後）
+
+| 服務 | 現行版本 | 備註 |
+|---|---|---|
+| SearXNG (`hermes-searxng`) | **2026.12.12-24d2ed53d** | `/search` JSON 27 results；contact_url/limiter 已補；ahmia/torch disabled |
+| Redis (`firecrawl-redis-1`) | **8.12.2** | Firecrawl cache/queue；PING/PONG 正常 |
+| OpenViking (`openviking`) | **v0.5.8** | plugin 2.1.2；local storage / bge-m3 / qwen3vl-2b 未變更設定 |
+| llama.cpp (`llama-vk-m3`, `llama-vk-qwen3vl2b`) | **b13235 (v1.1.1-dev)** | m3 `--parallel 4`；qwen `--parallel 1`；embedding 1024 維 |
+| Runes Postgres (`runes-memory-postgres`) | **pgvector 1.0.0 / PG 18** | extension 已 `ALTER EXTENSION`；371 chunks / 1024 dim；無 vector index |
+| Firecrawl (`firecrawl-api-1` 等) | **v2 image build 2026-12-11** | v1 API 已停止；Hermes 使用 `/v2/*` |
+
+### 本機 web 路由
+
+- `secretary` / `researcher` / `opencode-researcher` / `writer` / `builder` / `aeon-builder`：優先 local SearXNG（`127.0.0.1:8088`）+ Firecrawl（`127.0.0.1:3002`），允許 fallback 但回覆必須標 `search_source`。
+- `coordinator` / `runes-holder`：web plugins 與 web toolset **硬關閉**，不自行瀏覽。
+- Firecrawl v2 self-hosted 的 `storeInCache`/`maxAge` 相容性 patch 在 Hermes provider；`hermes update` 後需由 `hermes-upgrade-verify` 重測。

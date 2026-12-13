@@ -91,3 +91,8 @@ DETAILS: Owner-authorized direct cleanup: document the dedicated `runes-memory-p
 TYPE: POLICY_UPDATE
 PATH: wiki/freelancer/local-environment.md
 DETAILS: Hermes Agent updated v1.0.0 -> v1.0.3 (0d1146454c). Feishu left core; secretary now uses official `feishu` plugin 2.0.1, with feishu_doc/feishu_drive provided natively on the Feishu platform. Gateway/Lark/cron verified after restart.
+
+[2026-12-13 18:55 +0800]
+TYPE: POLICY_UPDATE
+PATH: wiki/freelancer/services.md, wiki/freelancer/local-environment.md, VERSION
+DETAILS: Synced wiki release to v1.0.3. Recorded Docker stack upgrades (SearXNG 2026.12.12, Redis 8.12.2, OpenViking 0.5.8, llama.cpp b13235, pgvector 1.0.0, Firecrawl v2) and local web routing/fallback source-label policy. coordinator/runes-holder web tools hard-disabled; other worker/research profiles use local SearXNG/Firecrawl with disclosed fallback.
