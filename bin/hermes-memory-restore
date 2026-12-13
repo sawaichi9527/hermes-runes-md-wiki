@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT="${HERMES_MEMORY_ROOT:-$HOME/workspace/hermes-memory}"
 BACKUP_DIR="${1:-}"
-PG_CONTAINER="${PG_CONTAINER:-hermes-memory-postgres}"
+PG_CONTAINER="${PG_CONTAINER:-runes-memory-postgres}"
 
 usage() {
   cat <<EOF

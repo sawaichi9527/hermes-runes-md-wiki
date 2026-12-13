@@ -15,7 +15,7 @@ set -euo pipefail
 # default database when their tools/importer/.env points to a separate trial DB.
 
 ROOT="${HERMES_MEMORY_ROOT:-$HOME/workspace/hermes-runes-md-wiki}"
-STACK="${HERMES_POSTGRES_STACK:-$HOME/docker-stacks/hermes-memory-postgres}"
+STACK="${HERMES_POSTGRES_STACK:-$HOME/docker-stacks/runes-memory-postgres}"
 MIGRATIONS_DIR="${HERMES_POSTGRES_MIGRATIONS_DIR:-$ROOT/migrations/postgres}"
 IMPORTER_ENV="$ROOT/tools/importer/.env"
 

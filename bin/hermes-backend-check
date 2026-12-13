@@ -6,9 +6,9 @@ set -euo pipefail
 # report a clear blocked state, and do not attempt repair/reset/failover.
 
 ROOT="${HERMES_MEMORY_ROOT:-$HOME/workspace/hermes-runes-md-wiki}"
-STACK="${HERMES_POSTGRES_STACK:-$HOME/docker-stacks/hermes-memory-postgres}"
+STACK="${HERMES_POSTGRES_STACK:-$HOME/docker-stacks/runes-memory-postgres}"
 SERVICE="${HERMES_POSTGRES_SERVICE:-postgres}"
-CONTAINER="${HERMES_POSTGRES_CONTAINER:-hermes-memory-postgres}"
+CONTAINER="${HERMES_POSTGRES_CONTAINER:-runes-memory-postgres}"
 
 json() {
   local status="$1"

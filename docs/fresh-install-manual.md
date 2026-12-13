@@ -129,13 +129,13 @@ ls -ld ~/workspace/.venv 2>/dev/null || true
 ls -ld ~/workspace/hermes-runes-md-wiki-venv 2>/dev/null || true
 
 echo "== postgres stack =="
-ls -ld ~/docker-stacks/hermes-memory-postgres 2>/dev/null || true
+ls -ld ~/docker-stacks/runes-memory-postgres 2>/dev/null || true
 
 echo "== docker container =="
-docker ps -a --filter name=hermes-memory-postgres 2>/dev/null || true
+docker ps -a --filter name=runes-memory-postgres 2>/dev/null || true
 
 echo "== docker volumes =="
-docker volume ls 2>/dev/null | grep hermes-memory-postgres || true
+docker volume ls 2>/dev/null | grep runes-memory-postgres || true
 
 echo "== local hermes symlinks =="
 ls -l ~/.local/bin/hermes-* 2>/dev/null || true
@@ -155,22 +155,22 @@ sleep 8
 
 cd ~
 
-if [ -f ~/docker-stacks/hermes-memory-postgres/compose.yaml ]; then
-  cd ~/docker-stacks/hermes-memory-postgres
+if [ -f ~/docker-stacks/runes-memory-postgres/compose.yaml ]; then
+  cd ~/docker-stacks/runes-memory-postgres
   docker compose down -v || true
 fi
 
 cd ~
-docker rm -f hermes-memory-postgres 2>/dev/null || true
+docker rm -f runes-memory-postgres 2>/dev/null || true
 
-docker volume ls -q 2>/dev/null | grep 'hermes-memory-postgres' | while read -r vol; do
+docker volume ls -q 2>/dev/null | grep 'runes-memory-postgres' | while read -r vol; do
   echo "removing volume: $vol"
   docker volume rm "$vol" || true
 done
 
-rm -rf ~/docker-stacks/hermes-memory-postgres
+rm -rf ~/docker-stacks/runes-memory-postgres
 
-test ! -e ~/docker-stacks/hermes-memory-postgres && echo "PASS postgres stack removed" || echo "FAIL postgres stack still exists"
+test ! -e ~/docker-stacks/runes-memory-postgres && echo "PASS postgres stack removed" || echo "FAIL postgres stack still exists"
 ls -ld ~/workspace/hermes-runes-md-wiki 2>/dev/null || echo "INFO repo checkout not present"
 ```
 
@@ -199,7 +199,7 @@ rm -rf ~/workspace/hermes-runes-md-wiki
 test ! -e ~/workspace/hermes-runes-md-wiki && echo "PASS repo removed" || echo "FAIL repo still exists"
 test ! -e ~/workspace/hermes-runes-md-wiki-venv && echo "PASS sibling hermes-runes-md-wiki-venv removed" || echo "FAIL sibling hermes-runes-md-wiki-venv still exists"
 
-ls -ld ~/docker-stacks/hermes-memory-postgres 2>/dev/null || echo "INFO postgres stack not present"
+ls -ld ~/docker-stacks/runes-memory-postgres 2>/dev/null || echo "INFO postgres stack not present"
 ```
 
 ## Change Log

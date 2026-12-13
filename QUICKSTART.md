@@ -158,13 +158,13 @@ docs/reference-postgres-backend.md
 Recommended local Docker stack path:
 
 ```text
-~/docker-stacks/hermes-memory-postgres
+~/docker-stacks/runes-memory-postgres
 ```
 
 If the stack lives somewhere else, set:
 
 ```bash
-export HERMES_POSTGRES_STACK="/path/to/hermes-memory-postgres"
+export HERMES_POSTGRES_STACK="/path/to/runes-memory-postgres"
 ```
 
 Do not print the backend stack `.env` file.

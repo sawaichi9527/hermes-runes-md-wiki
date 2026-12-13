@@ -38,13 +38,13 @@ Do not put Hermes-specific importer tests, vector tests, retrieval baselines, or
 Generic local default:
 
 ```text
-~/docker-stacks/hermes-memory-postgres
+~/docker-stacks/runes-memory-postgres
 ```
 
 Freelancer reference host default:
 
 ```text
-/home/eye/docker-stacks/hermes-memory-postgres
+/home/eye/docker-stacks/runes-memory-postgres
 ```
 
 This path is a host default, not a universal requirement.
@@ -52,7 +52,7 @@ This path is a host default, not a universal requirement.
 Agents may override it with:
 
 ```bash
-export HERMES_POSTGRES_STACK=/path/to/hermes-memory-postgres
+export HERMES_POSTGRES_STACK=/path/to/runes-memory-postgres
 ```
 
 ---
@@ -62,7 +62,7 @@ export HERMES_POSTGRES_STACK=/path/to/hermes-memory-postgres
 A clean reference PostgreSQL stack should be small:
 
 ```text
-hermes-memory-postgres/
+runes-memory-postgres/
 ├── compose.yaml
 ├── .env.example
 ├── .env
@@ -104,14 +104,14 @@ The P0 reference service uses:
 services:
   postgres:
     image: pgvector/pgvector:0.8.2-pg17-bookworm
-    container_name: hermes-memory-postgres
+    container_name: runes-memory-postgres
     restart: unless-stopped
     env_file:
       - .env
     ports:
       - "127.0.0.1:${POSTGRES_PORT}:5432"
     volumes:
-      - hermes-memory-postgres-data:/var/lib/postgresql/data
+      - runes-memory-postgres-data:/var/lib/postgresql/data
       - ./init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
@@ -120,10 +120,10 @@ services:
       retries: 5
 
 volumes:
-  hermes-memory-postgres-data:
+  runes-memory-postgres-data:
 ```
 
-The service name is `postgres` and the expected container name is `hermes-memory-postgres`.
+The service name is `postgres` and the expected container name is `runes-memory-postgres`.
 
 ---
 
