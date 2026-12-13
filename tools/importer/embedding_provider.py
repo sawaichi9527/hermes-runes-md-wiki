@@ -3,8 +3,8 @@
 Current deployment uses the local llama.cpp bge-m3 endpoint:
     http://127.0.0.1:1934/v1
 
-The adapter keeps the upstream sentence-transformers path available, but the
-Runes deployment is configured for HTTP + 1024-dimensional bge-m3.
+The default is HTTP + 1024-dimensional bge-m3. The upstream
+sentence-transformers path remains available for forks that keep a 768-d schema.
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ def _env() -> None:
 
 def backend() -> str:
     _env()
-    return (os.environ.get("HERMES_EMBEDDING_BACKEND") or "sentence_transformers").strip().lower()
+    return (os.environ.get("HERMES_EMBEDDING_BACKEND") or "http").strip().lower()
 
 
 def model_name() -> str:
