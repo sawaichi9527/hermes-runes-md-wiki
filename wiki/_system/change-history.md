@@ -79,3 +79,7 @@ DETAILS: Expire promote exception (manual elevate): forge.py promote wrapper shi
 TYPE: POLICY_UPDATE
 PATH: wiki/_system/source-priority.md, wiki/_system/memory-policy.md, wiki/_system/agent-operation-guide.md, wiki/_system/runes_agent_guidance.md, wiki/_system/access-boundary.md, wiki/freelancer/decisions.md, wiki/freelancer/local-environment.md, wiki/freelancer/services.md, wiki/freelancer/operating-style.md, wiki/freelancer/opc/*/README.md
 DETAILS: Owner-authorized direct architecture recalibration (normally governed via runes-holder): native memory / OpenViking episodic (replaceable provider) / Runes canonical; remove Plur; 4+2 Gufo slot wording; native-gating and cron routing; per-role memory/workflow boundaries. Source edits made directly under explicit owner authorization for this recalibration; normal governed-write boundary remains unchanged.
+[2026-12-13 11:55 +0800]
+TYPE: POLICY_UPDATE
+PATH: wiki/_system/change-history.md, wiki/freelancer/forge-inbox/draft-B-local-environment.md
+DETAILS: Owner-authorized direct cleanup after workspace rename (`/home/eye/hermes-workspace` -> `/home/eye/workspace-hermes`). Annotated the historical draft-B so its old `workspace/daily` / `ornith @ :1234` references are clearly historical; current cron lives under `workspace-hermes/cron`, current local model is gufo-35b @ :1235. No canonical decision was reversed.
