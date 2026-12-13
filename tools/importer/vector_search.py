@@ -2,13 +2,8 @@ import argparse
 import json
 
 import psycopg
-from sentence_transformers import SentenceTransformer
-
 from db_config import build_conninfo
-
-
-MODEL_NAME = "BAAI/bge-base-en-v1.5"
-EXPECTED_DIM = 768
+from embedding_provider import embed_query, expected_dim, model_name
 DEFAULT_SCHEMA = "public"
 
 
@@ -29,16 +24,11 @@ def main() -> None:
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
-    model = SentenceTransformer(MODEL_NAME)
+    emb = embed_query(args.query)
 
-    emb = model.encode(
-        args.query,
-        normalize_embeddings=True,
-    ).tolist()
-
-    if len(emb) != EXPECTED_DIM:
+    if len(emb) != expected_dim():
         raise RuntimeError(
-            f"embedding dim mismatch: got={len(emb)} expected={EXPECTED_DIM}"
+            f"embedding dim mismatch: got={len(emb)} expected={expected_dim()}"
         )
 
     query_vec = vector_literal(emb)
@@ -48,7 +38,7 @@ def main() -> None:
         "schema": args.schema,
         "project": args.project,
         "query": args.query,
-        "model": MODEL_NAME,
+        "model": model_name(),
         "limit": args.limit,
         "path": args.path,
         "max_content_length": args.max_content_length,

@@ -2,12 +2,9 @@ import os
 import sys
 
 import psycopg
-from sentence_transformers import SentenceTransformer
-
 from db_config import build_conninfo
+from embedding_provider import embed_query
 
-
-MODEL_NAME = "BAAI/bge-base-en-v1.5"
 TOP_K = 5
 
 
@@ -44,9 +41,7 @@ def main() -> None:
 
     print(f"query: {query}")
 
-    print("loading embedding model...")
-    model = SentenceTransformer(MODEL_NAME)
-    qvec = vector_literal(model.encode(query, normalize_embeddings=True).tolist())
+    qvec = vector_literal(embed_query(query))
 
     with psycopg.connect(conninfo) as conn:
         with conn.cursor() as cur:

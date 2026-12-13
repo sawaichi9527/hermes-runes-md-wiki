@@ -4,13 +4,8 @@ import re
 from typing import Iterable
 
 import psycopg
-from sentence_transformers import SentenceTransformer
-
 from db_config import build_conninfo
-
-
-MODEL_NAME = "BAAI/bge-base-en-v1.5"
-EXPECTED_DIM = 768
+from embedding_provider import embed_texts, expected_dim, model_name
 DEFAULT_SCHEMA = "public"
 
 
@@ -49,8 +44,8 @@ def main() -> None:
         "schema": schema,
         "project": args.project,
         "path": args.path,
-        "model": MODEL_NAME,
-        "expected_dim": EXPECTED_DIM,
+        "model": model_name(),
+        "expected_dim": expected_dim(),
         "limit": args.limit,
         "batch_size": args.batch_size,
         "dry_run": args.dry_run,
@@ -97,23 +92,19 @@ def main() -> None:
                 result["status"] = "pass"
                 conn.rollback()
             else:
-                model = SentenceTransformer(MODEL_NAME)
                 updated = 0
 
                 for offset in range(0, len(rows), args.batch_size):
                     batch = rows[offset : offset + args.batch_size]
                     texts = [content for *_prefix, content in batch]
-                    embeddings = model.encode(
-                        texts,
-                        normalize_embeddings=True,
-                    )
+                    embeddings = embed_texts(texts)
 
                     for (chunk_id, _path, _chunk_index, _heading, _content), emb in zip(batch, embeddings):
-                        values = emb.tolist() if hasattr(emb, "tolist") else list(emb)
-                        if len(values) != EXPECTED_DIM:
+                        values = list(emb)
+                        if len(values) != expected_dim():
                             raise RuntimeError(
                                 f"embedding dim mismatch for chunk_id={chunk_id}: "
-                                f"got={len(values)} expected={EXPECTED_DIM}"
+                                f"got={len(values)} expected={expected_dim()}"
                             )
 
                         cur.execute(
@@ -139,7 +130,7 @@ def main() -> None:
     print(f"schema: {schema}")
     if args.path:
         print(f"path filter: {args.path}")
-    print(f"model: {MODEL_NAME}")
+    print(f"model: {model_name()}")
     print(f"selected_chunks: {result['selected_chunks']}")
     print(f"updated_chunks: {result['updated_chunks']}")
     print(f"dry_run: {args.dry_run}")

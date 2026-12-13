@@ -2,13 +2,8 @@ import argparse
 import json
 
 import psycopg
-from sentence_transformers import SentenceTransformer
-
 from db_config import build_conninfo
-
-
-MODEL_NAME = "BAAI/bge-base-en-v1.5"
-EXPECTED_DIM = 768
+from embedding_provider import embed_texts, expected_dim, model_name
 DEFAULT_SCHEMA = "public"
 
 
@@ -33,8 +28,8 @@ def main() -> None:
         "status": "started",
         "schema": schema,
         "project": args.project,
-        "model": MODEL_NAME,
-        "expected_dim": EXPECTED_DIM,
+        "model": model_name(),
+        "expected_dim": expected_dim(),
         "missing_only": args.missing_only,
         "chunks_selected": 0,
         "chunks_embedded": 0,
@@ -42,9 +37,7 @@ def main() -> None:
     }
 
     if not args.json:
-        print(f"Loading embedding model: {MODEL_NAME}")
-
-    model = SentenceTransformer(MODEL_NAME)
+        print(f"Embedding backend model: {model_name()} (dim={expected_dim()})")
 
     with psycopg.connect(conninfo) as conn:
         with conn.cursor() as cur:
@@ -76,14 +69,11 @@ def main() -> None:
                 print(f"chunks selected: {len(rows)}")
 
             for chunk_id, text in rows:
-                emb = model.encode(
-                    text,
-                    normalize_embeddings=True,
-                ).tolist()
+                emb = embed_texts([text])[0]
 
-                if len(emb) != EXPECTED_DIM:
+                if len(emb) != expected_dim():
                     raise RuntimeError(
-                        f"embedding dim mismatch: got={len(emb)} expected={EXPECTED_DIM}"
+                        f"embedding dim mismatch: got={len(emb)} expected={expected_dim()}"
                     )
 
                 cur.execute(

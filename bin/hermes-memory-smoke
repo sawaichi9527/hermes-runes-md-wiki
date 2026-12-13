@@ -24,7 +24,7 @@ fi
 
 "$PYTHON" smoke/eval_smoke_core_fts.py
 
-if "$PYTHON" -c "import sentence_transformers" >/dev/null 2>&1; then
+if "$PYTHON" -c "import sys; sys.path.insert(0, 'tools/importer'); from embedding_provider import available; raise SystemExit(0 if available() else 1)" >/dev/null 2>&1; then
   echo "Embedding profile detected: running full smoke suite"
   "$PYTHON" smoke/eval_smoke_m5_2.py
   "$PYTHON" smoke/eval_smoke_m10_observation.py
@@ -32,6 +32,6 @@ if "$PYTHON" -c "import sentence_transformers" >/dev/null 2>&1; then
   "$PYTHON" smoke/eval_smoke_m11_6_sample_project.py
   "$PYTHON" promotion_governance_smoke.py
 else
-  echo "Embedding profile not installed: skipping hybrid and answer-generation smoke suites"
-  echo "Install requirements-embedding.txt to run the full smoke suite"
+  echo "Embedding backend unavailable: skipping hybrid and answer-generation smoke suites"
+  echo "Set HERMES_EMBEDDING_BACKEND=http + llama-vk-m3 endpoint, or install requirements-embedding.txt"
 fi

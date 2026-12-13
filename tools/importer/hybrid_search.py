@@ -5,10 +5,7 @@ import json
 import psycopg
 
 from db_config import build_conninfo
-
-
-MODEL_NAME = "BAAI/bge-base-en-v1.5"
-EXPECTED_DIM = 768
+from embedding_provider import embed_query, expected_dim, model_name
 DEFAULT_SCHEMA = "public"
 
 
@@ -17,27 +14,11 @@ def vector_literal(values: list[float]) -> str:
 
 
 def encode_query_embedding(query: str) -> str:
-    try:
-        from sentence_transformers import SentenceTransformer
-    except ModuleNotFoundError as exc:
-        payload = {
-            "status": "blocked_missing_embedding_dependency",
-            "message": (
-                "sentence-transformers is required for --mode hybrid/vector. "
-                "Use --mode fts for lightweight core recall, or install embedding requirements."
-            ),
-            "missing_module": "sentence_transformers",
-        }
-        raise SystemExit(json.dumps(payload, ensure_ascii=False, indent=2)) from exc
-
-    model = SentenceTransformer(MODEL_NAME)
-    emb = model.encode(query, normalize_embeddings=True).tolist()
-
-    if len(emb) != EXPECTED_DIM:
+    emb = embed_query(query)
+    if len(emb) != expected_dim():
         raise RuntimeError(
-            f"embedding dim mismatch: got={len(emb)} expected={EXPECTED_DIM}"
+            f"embedding dim mismatch: got={len(emb)} expected={expected_dim()}"
         )
-
     return vector_literal(emb)
 
 
@@ -155,7 +136,7 @@ def main() -> None:
         "schema": args.schema,
         "project": args.project,
         "query": args.query,
-        "model": MODEL_NAME if args.mode in {"hybrid", "vector"} else None,
+        "model": model_name() if args.mode in {"hybrid", "vector"} else None,
         "limit": args.limit,
         "path": args.path,
         "heading": args.heading,
