@@ -83,3 +83,7 @@ DETAILS: Owner-authorized direct architecture recalibration (normally governed v
 TYPE: POLICY_UPDATE
 PATH: wiki/_system/change-history.md, wiki/freelancer/forge-inbox/draft-B-local-environment.md
 DETAILS: Owner-authorized direct cleanup after workspace rename (`/home/eye/hermes-workspace` -> `/home/eye/workspace-hermes`). Annotated the historical draft-B so its old `workspace/daily` / `ornith @ :1234` references are clearly historical; current cron lives under `workspace-hermes/cron`, current local model is gufo-35b @ :1235. No canonical decision was reversed.
+[2026-12-13 12:00 +0800]
+TYPE: POLICY_UPDATE
+PATH: wiki/freelancer/services.md
+DETAILS: Owner-authorized direct cleanup: document the dedicated `runes-memory-postgres` (PG18.7 + pgvector 0.8.7, :5433) and bge-m3 1024-d embedding path. This closes the gap where Runes' current retrieval backend was not represented in the canonical services page; no secret values recorded.

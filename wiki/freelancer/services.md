@@ -84,3 +84,27 @@ Status: approved（2026-12-06 自 forge-inbox 提案 elevate；提案 forge-2026
 - 提案：forge-20261206-014805-10aa84a6（forge-inbox，已 promote）
 - 來源：hermes-agent-maintenance-handoff §2.6、§2.7、§2.1–2.2（2026-12-05）
 - 壓縮常數背景（0.75 地板、14 區段模板、threshold_tokens 語意）：見 `operating-style.md` R5
+
+---
+
+## Runes 專用 PostgreSQL / embedding（2026-12-13 校正）
+
+Status: active
+
+| 項目 | 現值 |
+|---|---|
+| Service / container | `runes-memory-postgres` |
+| Image | `pgvector/pgvector:0.8.7-pg18-trixie` |
+| PostgreSQL | 18.7 |
+| pgvector | 0.8.7 |
+| DB / user | `runes_memory` / `runes` |
+| Host port | `127.0.0.1:5433` |
+| Volume | `runes-memory-pgdata`；PG18+ 掛 `/var/lib/postgresql`，不是舊的 `/data` |
+| Embedding | `llama-vk-m3`（`bge-m3`，1024 維）@ `127.0.0.1:1934` |
+| Schema | `chunks.embedding vector(1024)`；migration `003_embedding_dim_1024.sql` |
+| 入庫 | 49 documents / 371 chunks；371/371 embedded（2026-12-13） |
+
+- 這是 Runes 的**檢索索引 DB**；canonical 內容仍在 git wiki，不是 DB。
+- 換 embedding 模型時 `vector(N)` 必須同步；維度變更需重新 embed 所有 chunks。
+- 運維：`bin/hermes-memory-migrate` → `tools/importer/importer.py` → `bin/hermes-memory-smoke`；smoke 的 M10/M20.4 fixture SKIP 不是 failure。
+- 舊 `hermes-memory-postgres` / `hermes_memory` 已淘汰，勿再使用。
