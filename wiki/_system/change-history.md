@@ -101,3 +101,8 @@ DETAILS: Synced wiki release to v1.0.3. Recorded Docker stack upgrades (SearXNG 
 TYPE: POLICY_UPDATE
 PATH: wiki/freelancer/decisions.md, wiki/freelancer/opc/*/README.md
 DETAILS: Standardized kanban card labels: P（任務派發）, W（工作執行）, M（合併驗收）, R（故障恢復）. First mention uses the full label; later mentions may use the letter. Status remains separate (running/gated/done/blocked). Synced to active skills and SOULs; no data or permission change.
+
+[2026-12-14 15:10 +0800]
+TYPE: POLICY_UPDATE
+PATH: wiki/freelancer/decisions.md
+DETAILS: Cron/kanban notification policy changed from "M always reports" to a value gate: P/W/R stay background; M completion wakes secretary only for a value decision, valuable results produce one final digest, no-value turns stay SILENT. debug_chain=true is opt-in for verbose P/W/M/R.
