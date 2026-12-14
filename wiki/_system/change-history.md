@@ -106,3 +106,8 @@ DETAILS: Standardized kanban card labels: P（任務派發）, W（工作執行�
 TYPE: POLICY_UPDATE
 PATH: wiki/freelancer/decisions.md
 DETAILS: Cron/kanban notification policy changed from "M always reports" to a value gate: P/W/R stay background; M completion wakes secretary only for a value decision, valuable results produce one final digest, no-value turns stay SILENT. debug_chain=true is opt-in for verbose P/W/M/R.
+
+[2026-12-14 16:00 +0800]
+TYPE: POLICY_UPDATE
+PATH: wiki/freelancer/decisions.md
+DETAILS: Canonical display modes renamed to quiet / digest / trace (aliases normal / detail / debug-live); trace carries a TTL and auto-expires to quiet. Secretary owns upward message filtering; P/W/M/R workflow and profile execution are unchanged.

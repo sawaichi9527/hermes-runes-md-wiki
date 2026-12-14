@@ -36,7 +36,7 @@ Use short dated entries with context, decision, rationale, and impact.
 - cron 全部由 secretary 管理；預設 `[cron-route: coordinator]`，只建 P、不自己做研究；只有明確 direct 的 job 才由 secretary 處理。
 - 情報/Forge 掃描走 coordinator→researcher；watchlist 命中再建 P2（任務派發）深研。
 
-**通知價值閘門：** P/W/R 背景；M（合併驗收）完成只喚醒 secretary，有價值才發一則最終摘要，無價值 `[SILENT]`；`debug_chain: true` 才顯示 chain。
+**通知價值閘門：** P/W/R 背景；M（合併驗收）完成只喚醒 secretary 做價值判斷。顯示模式由 secretary 控制：`quiet`（預設，有價值才一則摘要）、`digest`（一次任務摘要＋chain）、`trace`（一次事件時間線，TTL 到期回 quiet）；舊 alias normal/detail/debug-live。
 
 **固定命名：** P（任務派發）、W（工作執行）、M（合併驗收）、R（故障恢復）；狀態另寫 `running` / `gated` / `done` / `blocked`。首次出現用全名，同段後續可簡寫。
 
