@@ -111,3 +111,8 @@ DETAILS: Cron/kanban notification policy changed from "M always reports" to a va
 TYPE: POLICY_UPDATE
 PATH: wiki/freelancer/decisions.md
 DETAILS: Canonical display modes renamed to quiet / digest / trace (aliases normal / detail / debug-live); trace carries a TTL and auto-expires to quiet. Secretary owns upward message filtering; P/W/M/R workflow and profile execution are unchanged.
+
+[2026-12-15 16:20 +0800]
+TYPE: POLICY_UPDATE
+PATH: wiki/freelancer/decisions.md
+DETAILS: Added two-stage relevance filtering: broad positive topic-watchlist, then entity-level topic-exclusions as a secondary filter. Secretary is the sole upward gate; chain execution is unchanged. Recorded quiet value gate, P2 no-preview rule, notification-path checks, legacy schema compatibility, and OpenCC-based Traditional Chinese gate.

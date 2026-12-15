@@ -53,3 +53,22 @@ Use short dated entries with context, decision, rationale, and impact.
 - 壓縮 executor 寫死 4、無法主動控制；4+2 是容量緩衝，不是控制手段。
 
 **Impact:** 文件與 SOUL 不應再寫「S5–S6 專用壓縮」或 `per_profile=1`。
+
+## 2026-12-15 — 兩階段相關性過濾與 secretary 上升閘門
+
+**Status:** approved（owner direct feedback）
+
+**Context:** 正向 topic-watchlist 的 `mcp` keyword 命中 Nubank MCP server，產生深研與推送；主人要求把這個 entity 放入不感興趣清單。顯示模式與通知路徑也曾讓 P/W/M/R 進度、P2 預覽與簡體字漏到主人 chat。
+
+**Decision:**
+- **執行與呈現分離**：P（任務派發）→ W（工作執行）→ M（合併驗收）→ R（故障恢復）的 chain、gating、assignee 不變；secretary 是唯一對主人往上報的閘門。`quiet`／`digest`／`trace` 只改 secretary 的輸出。
+- **兩階段相關性**：正向 `topic-watchlist.json` 保持從寬 keyword；命中後再套 `topic-exclusions.json` 的 entity-level 負向清單。負向清單不得用 `mcp` 這類寬 keyword；以標題／URL／entity terms 精準匹配。
+- **排除是二次判斷**：`watchlist_match.py` 回傳 `matched`、`excluded`、`excluded_count`、`unmatched_count`、`total_count`；`matched + excluded_count + unmatched_count == total_count`。被排除者不建 P2、不推送、也不進 fallback 高價值判定。
+- **可手動管理**：secretary 以 `watchlist_exclusions.py` 新增／移除 entity exclusion；舊手動欄位 `entity`／`pattern` 由 matcher 相容並正規化。
+- **上升價值閘門**：`quiet` 預設；watchlist 命中或 major release／breaking／security／real test／version launch，且與主人 self-hosted／agent／LLM stack 直接相關才交付。純 Ask HN、低分 Show HN、一般消費性發表、同輪已列項不推；不得「挑一則」湊數。
+- **P2 無預覽**：建立 P2 的 turn 最終只能 `[SILENT]`；只有 M2 真正完成才可能輸出最終報告。
+- **通知路徑都要查**：cron output/filter、M notification handler、persistent session、filter 發送是不同層；每層都要靜默／價值閘門。filter 必須跳過 `[SILENT]`、`已派工`、`chain incomplete`、`[任務交付檢查鍊]`。
+- **驗證要對齊實際交付**：以真正送到主人的 final（無 tool_calls 的最後 assistant 訊息）為準；舊 persistent session 需 `/new` 才載入新 SOUL／skills。
+- **繁中閘門**：最終輸出不得混簡體；`zh_check.py` 用 OpenCC 比對，檢測簡體與完整英文句。
+
+**Impact:** secretary/coordinator skills、SOUL、cron prompt、watchlist_match、watchlist_exclusions、fanzhong filter 與 hermes-workspace 文件需同步。
