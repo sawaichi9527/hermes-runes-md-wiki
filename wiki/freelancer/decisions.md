@@ -42,6 +42,9 @@ Use short dated entries with context, decision, rationale, and impact.
 
 **Impact:** coordinator/secretary SOUL 的舊輪詢、`per_profile=1`、CLI 建卡段落需同步。
 
+
+**2026-12-16 收緊：** `quiet` 的 immediate push 只允許 watchlist 命中（扣除 exclusion）；非 watchlist 高價值只進 fallback queue，不建 P2、不立即推送。Digest 採 hybrid：07:00 pending>=3、pending>=10、最舊>=48h；一天一則、最多 5 條、空 queue 靜默。Forge 專屬 job 沒有 immediate 例外（Forge filter 停用），高價值也進 queue/digest。
+
 ## 2026-12-13 — 算力 slot：4 基本 + 2 溢出
 
 **Status:** approved

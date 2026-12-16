@@ -116,3 +116,8 @@ DETAILS: Canonical display modes renamed to quiet / digest / trace (aliases norm
 TYPE: POLICY_UPDATE
 PATH: wiki/freelancer/decisions.md
 DETAILS: Added two-stage relevance filtering: broad positive topic-watchlist, then entity-level topic-exclusions as a secondary filter. Secretary is the sole upward gate; chain execution is unchanged. Recorded quiet value gate, P2 no-preview rule, notification-path checks, legacy schema compatibility, and OpenCC-based Traditional Chinese gate.
+
+[2026-12-16 10:40 +0800]
+TYPE: POLICY_UPDATE
+PATH: wiki/freelancer/decisions.md
+DETAILS: Tightened quiet delivery to watchlist-only immediate pushes. Non-watchlist high-value items go to a fallback queue with hybrid digest (07:00 pending>=3, threshold 10, max age 48h, max 5, one/day, silent when empty). Forge has no immediate exception; high-value Forge results also queue.
