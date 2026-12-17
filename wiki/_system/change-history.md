@@ -131,3 +131,8 @@ DETAILS: Defined Delivery Check Chain cases #1-#4: full footer only on delivered
 TYPE: POLICY_UPDATE
 PATH: wiki/freelancer/decisions.md
 DETAILS: Final-only silence was insufficient: kanban notifier pings, tool progress, interim assistant messages, long-running status and gateway startup notices were also reaching the owner chat. Disabled those channels; kanban auto-subscribe off; existing subscriptions deleted; future M wake-only.
+
+[2026-12-17 17:00 +0800]
+TYPE: POLICY_UPDATE
+PATH: wiki/freelancer/decisions.md
+DETAILS: Rolled the owner-delivery invariant across all worker SOULs and root AGENTS.md. Worker board delivery vs secretary final; no P/W subscriptions; M wake-only; no non-final owner channels. Skills and coordinator protocol updated.
