@@ -121,3 +121,8 @@ DETAILS: Added two-stage relevance filtering: broad positive topic-watchlist, th
 TYPE: POLICY_UPDATE
 PATH: wiki/freelancer/decisions.md
 DETAILS: Tightened quiet delivery to watchlist-only immediate pushes. Non-watchlist high-value items go to a fallback queue with hybrid digest (07:00 pending>=3, threshold 10, max age 48h, max 5, one/day, silent when empty). Forge has no immediate exception; high-value Forge results also queue.
+
+[2026-12-17 09:50 +0800]
+TYPE: POLICY_UPDATE
+PATH: wiki/freelancer/decisions.md
+DETAILS: Defined Delivery Check Chain cases #1-#4: full footer only on delivered finals (#1/#3), no footer for silent/no-output (#2), current digest-flow-only footer for fallback digest (#4). Footer is not for intermediate P/W/M/R, P2 previews, or queue status. Added cron creation contract: agent jobs must attach cron-shared-rules + cron-prompt-templates via cron-job-builder; audit script verifies.

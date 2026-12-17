@@ -75,3 +75,19 @@ Use short dated entries with context, decision, rationale, and impact.
 - **繁中閘門**：最終輸出不得混簡體；`zh_check.py` 用 OpenCC 比對，檢測簡體與完整英文句。
 
 **Impact:** secretary/coordinator skills、SOUL、cron prompt、watchlist_match、watchlist_exclusions、fanzhong filter 與 hermes-workspace 文件需同步。
+
+## 2026-12-17 — Delivery Check Chain #1–#4 與 cron 建立契約
+
+**Status:** approved（owner direct）
+
+**Context:** Footer 是主人要求用來觀測任務拆分／派發／回歸 secretary 的 audit chain，不是一般進度通知。P/W/M/R、quiet 模式與多個 cron/filter 路徑讓舊的「所有回覆都附 footer」規則互相衝突；另 `hermes cron create` 的 `skills` 預設為空，新 agent cron 不會自動載入 shared rules。
+
+**Decision:**
+- **Footer 只在真正交付的 final。** 中間 P/W/M/R、P2 預覽、queue 狀態、無值 cron final 不附 footer。
+- **四類：** #1 主人原生任務 final→完整 profile chain＋P/W/M/R card chain；#2 cron 無產出→`[SILENT]`、無 footer；#3 cron 有值得交付產出 final→完整 profile chain＋base/P2/M2 card chain（R 有才列）；#4 fallback digest→只列當次 digest flow（`secretary (direct: fallback-digest; trigger=…; items=N)`），不含歷史 queue chain。
+- **格式：** `[任務交付檢查鍊] <profile path>｜<card chain>`；只列實際走過、缺失標 `(chain incomplete)`、不編造；display mode 不改變案類。
+- **Digest content：** 只用 queue item 的 `summary`（缺 summary 則 title/URL），不得輸出 `why` 內的 M 卡 id、watchlist、queue provenance；#4 可附一句詢問處理意見。
+- **Cron 建立契約：** `hermes cron create` 預設 `skills=[]`；新 agent cron 必須先讀 `cron-job-builder`，並明示附加 `cron-shared-rules` 與 `cron-prompt-templates`；no-agent script job 不掛 skills；建立後用 `cron_job_audit.py` 驗證。
+- **自動化界線：** 尚未修改 Hermes `create_job` 自動附加；目前採用「專用 skill＋建立命令＋audit」的提醒與檢查。若未來要 100% 封裝，需另立 core patch 決策。
+
+**Impact:** secretary SOUL/skills、cron prompts、fallback_digest script、cron_job_audit、workspace 文件。
