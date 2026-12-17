@@ -91,3 +91,5 @@ Use short dated entries with context, decision, rationale, and impact.
 - **自動化界線：** 尚未修改 Hermes `create_job` 自動附加；目前採用「專用 skill＋建立命令＋audit」的提醒與檢查。若未來要 100% 封裝，需另立 core patch 決策。
 
 **Impact:** secretary SOUL/skills、cron prompts、fallback_digest script、cron_job_audit、workspace 文件。
+
+**2026-12-17 16:10 — 非 final 外送通道也要靜默：** 截圖證明只讓 assistant final 回 `[SILENT]` 不夠；owner chat 仍收到 kanban notifier 的 M 卡 ping／附件、gateway tool progress、interim assistant narrative、long-running status 與 gateway restart notice。已關閉：`display.streaming=false`、`display.interim_assistant_messages=false`、`display.tool_progress="off"`、`display.long_running_notifications=false`、`kanban.auto_subscribe_on_create=false`、`feishu.gateway_restart_notification=false`；刪除既有 168 筆 `kanban_notify_subs`（無 active task），未來 M 只用 `wake`，P/W 不訂閱 owner chat。Secretary final 才是唯一向上交付；M 結果／附件／工具進度皆不是交付。

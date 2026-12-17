@@ -126,3 +126,8 @@ DETAILS: Tightened quiet delivery to watchlist-only immediate pushes. Non-watchl
 TYPE: POLICY_UPDATE
 PATH: wiki/freelancer/decisions.md
 DETAILS: Defined Delivery Check Chain cases #1-#4: full footer only on delivered finals (#1/#3), no footer for silent/no-output (#2), current digest-flow-only footer for fallback digest (#4). Footer is not for intermediate P/W/M/R, P2 previews, or queue status. Added cron creation contract: agent jobs must attach cron-shared-rules + cron-prompt-templates via cron-job-builder; audit script verifies.
+
+[2026-12-17 16:10 +0800]
+TYPE: POLICY_UPDATE
+PATH: wiki/freelancer/decisions.md
+DETAILS: Final-only silence was insufficient: kanban notifier pings, tool progress, interim assistant messages, long-running status and gateway startup notices were also reaching the owner chat. Disabled those channels; kanban auto-subscribe off; existing subscriptions deleted; future M wake-only.
