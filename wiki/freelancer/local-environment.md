@@ -12,17 +12,19 @@ Do not store passwords, API keys, tokens, private keys, database credentials, or
 
 ---
 
-## 現況（2026-12-13 校正）
+## 現況（2026-12-20 校正）
 
 > 以下為現行架構；下方「v0.23.6 維護產物」保留為歷史記錄。
 
 | 項目 | 現值 |
 |---|---|
-| Hermes | v1.0.3（`0d1146454c`） |
+| Hermes | v1.0.7（`364f6582025d`） |
 | 主模型 | `gufo-35b` @ LiteLLM `http://<LAN-IP>:1235/v1` |
 | Context | `524288` |
 | Gufo 35b | 6 sessions × 524,288；`MAX_TOKENS=131072`；MTP；reasoning low |
 | Gufo 27b | 1 × 262,144；**按需**，不隨 `service up` 啟動 |
+| OpenViking | v0.5.9；Hermes plugin 3.0.2；8 named profiles；default built-in；`vlm=gufo-35b`、`max_concurrent=2`、`max_tokens=131072`；idle extraction 開啟 |
+| llama-embed | bge-m3（1934）；Qwen3-VL 2B（1935）與模型檔已於 2026-12-20 退役 |
 | 基本 slot | S1 secretary、S2 coordinator、S3–S4 leaf（上限 2） |
 | 溢出 slot | S5–S6：例外／4 slot 滿載時的原生壓縮 |
 | Kanban | `max_in_progress=3`；leaf `per_profile=2`；coordinator/secretary 1；`children=1`；tick 30 |
@@ -31,6 +33,9 @@ Do not store passwords, API keys, tokens, private keys, database credentials, or
 | Cron | secretary 6 active；default/global 只有 no-agent watchdog |
 
 **記憶體**：35b 6×512K 峰值 77.1 GiB GTT；+27b 常駐 105.6 GiB、MemAvail 4.1 GiB → 27b 不常駐。
+
+**OpenViking**：plugin 3.0.2 的 Node bridge 與 MCP 已補齊，automatic context + idle extraction 已開啟；default profile 維持 built-in。
+
 
 ---
 

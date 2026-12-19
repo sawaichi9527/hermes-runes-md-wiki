@@ -136,3 +136,8 @@ DETAILS: Final-only silence was insufficient: kanban notifier pings, tool progre
 TYPE: POLICY_UPDATE
 PATH: wiki/freelancer/decisions.md
 DETAILS: Rolled the owner-delivery invariant across all worker SOULs and root AGENTS.md. Worker board delivery vs secretary final; no P/W subscriptions; M wake-only; no non-final owner channels. Skills and coordinator protocol updated.
+
+[2026-12-20 03:20 +0800]
+TYPE: ENVIRONMENT_UPDATE
+PATH: wiki/freelancer/local-environment.md, wiki/freelancer/services.md
+DETAILS: Hermes Agent aligned to v1.0.7 (364f6582025d). OpenViking v0.5.9 / Hermes plugin 3.0.2 bridge and MCP restored; automatic context and idle extraction enabled; VLM switched to multimodal gufo-35b, qwen3vl-2b (1935) and its model files retired; max_concurrent=2, max_tokens=131072. Default Hermes profile remains native/built-in.
