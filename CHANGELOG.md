@@ -4,6 +4,8 @@ All notable Hermes Runes MD Wiki Open Beta changes are recorded here.
 
 This project uses SemVer-style versioning during Open Beta.
 
+> **Repository integration baseline:** `VERSION` tracks the Hermes Agent integration baseline. As of 2026-12-20 it is 1.0.7 (Hermes Agent v1.0.7); the Open Beta functional release line remains 0.7.x.
+
 ## [0.7.6-dev] - Unreleased
 
 ### Planned

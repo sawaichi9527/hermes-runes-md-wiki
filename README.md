@@ -1,5 +1,7 @@
 # Hermes Runes MD Wiki
 
+**Repository version: 1.0.7**（與 Hermes Agent v1.0.7 對齊；Open Beta 功能版本仍為 0.7.x）。
+
 Markdown wiki source-of-truth for governed local RAG memory.
 
 > **Open Beta:** Hermes Runes MD Wiki is prepared for public Open Beta evaluation. It is suitable for personal/local evaluation and feedback collection, but it is not a stable public release, not an enterprise support commitment, and not a production guarantee.
