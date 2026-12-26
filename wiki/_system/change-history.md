@@ -141,3 +141,8 @@ DETAILS: Rolled the owner-delivery invariant across all worker SOULs and root AG
 TYPE: ENVIRONMENT_UPDATE
 PATH: wiki/freelancer/local-environment.md, wiki/freelancer/services.md
 DETAILS: Hermes Agent aligned to v1.0.7 (364f6582025d). OpenViking v0.5.9 / Hermes plugin 3.0.2 bridge and MCP restored; automatic context and idle extraction enabled; VLM switched to multimodal gufo-35b, qwen3vl-2b (1935) and its model files retired; max_concurrent=2, max_tokens=131072. Default Hermes profile remains native/built-in.
+
+[2026-12-27 03:10 +0800]
+TYPE: ENVIRONMENT_UPDATE
+PATH: wiki/freelancer/local-environment.md, wiki/freelancer/services.md
+DETAILS: Hermes Agent v1.1.1 (4f19896848cf); OpenViking v0.6.0 / plugin+bridge 3.0.7 / 18 MCP tools; plugin catalog still pins 3.0.2 (do not run plugin update until aligned). SearXNG 2026.12.26-34c191342, llama.cpp b13719, Firecrawl build 2026-12-22; Firecrawl local provider patch restored after v1.1.1 update; .217 restored.

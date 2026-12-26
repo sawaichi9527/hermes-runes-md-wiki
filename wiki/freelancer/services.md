@@ -111,16 +111,16 @@ Status: active
 
 ---
 
-## Docker 服務版本（2026-12-20 校正）
+## Docker 服務版本（2026-12-27 校正）
 
 | 服務 | 現行版本 | 備註 |
 |---|---|---|
-| SearXNG (`hermes-searxng`) | **2026.12.19-d32e8c0b9** | `/search` JSON 27 results；contact_url/limiter 已補；ahmia/torch disabled |
+| SearXNG (`hermes-searxng`) | **2026.12.26-34c191342** | `/search` JSON 27 results；contact_url/limiter 已補；ahmia/torch disabled |
 | Redis (`firecrawl-redis-1`) | **8.12.2** | Firecrawl cache/queue；PING/PONG 正常 |
-| OpenViking (`openviking`) | **v0.5.9** | Hermes plugin 3.0.2；`vlm=gufo-35b`；`max_concurrent=2`、`max_tokens=131072`；idle extraction 開啟；default built-in |
-| llama.cpp (`llama-vk-m3`) | **b13499** | 僅 bge-m3；`--parallel 4`；embedding 1024 維；Qwen3-VL 2B（1935）已退役 |
+| OpenViking (`openviking`) | **v0.6.0** | Hermes plugin/bridge 3.0.7（catalog pin 3.0.2）；MCP 18 tools；`vlm=gufo-35b`；`max_concurrent=2`、`max_tokens=131072`；idle extraction 開啟；default built-in |
+| llama.cpp (`llama-vk-m3`) | **b13719** | 僅 bge-m3；`--parallel 4`；embedding 1024 維；Qwen3-VL 2B（1935）已退役 |
 | Runes Postgres (`runes-memory-postgres`) | **pgvector 1.0.0 / PG 18** | extension 已 `ALTER EXTENSION`；371 chunks / 1024 dim；無 vector index |
-| Firecrawl (`firecrawl-api-1` 等) | **v2 image build 2026-12-18** | Playwright build 2026-12-15；v1 API 已停止；Hermes 使用 `/v2/*` |
+| Firecrawl (`firecrawl-api-1` 等) | **v2 image build 2026-12-22** | Playwright build 2026-12-15；v1 API 已停止；Hermes 使用 `/v2/*` |
 
 ### 本機 web 路由
 

@@ -1,6 +1,6 @@
 # Hermes Runes MD Wiki
 
-**Repository version: 1.0.7**（與 Hermes Agent v1.0.7 對齊；Open Beta 功能版本仍為 0.7.x）。
+**Repository version: 1.1.1**（與 Hermes Agent v1.1.1 對齊；Open Beta 功能版本仍為 0.7.x）。
 
 Markdown wiki source-of-truth for governed local RAG memory.
 
