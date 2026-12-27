@@ -114,4 +114,4 @@ Use short dated entries with context, decision, rationale, and impact.
 - **max_tokens 校正**：Hermes v1.1.1 不讀 legacy `agent.max_tokens`；`gufo-35b` 上游 524288/131072；監測常數校正，legacy 設定移除。
 - **實測**：2026-12-27 16:58 新 prompt 建 P；17:40 M 完成；17:43 intake；19:00 Digest Push 實際送出一則（`notification_count=1`）；cron doctor 5 active 無誤。
 
-**Impact:** secretary SOUL/skills（`intel-91d-flow`）、91d prompt、cron jobs（`c0873d88e5f1`、`d45d114d1753`）、`cron/shared/intel/` 狀態、workspace/opc-deploy docs、field-notes case 與 playbook 0050。
+**Impact:** secretary SOUL/skills（`intel-91d-flow`）、91d prompt、cron jobs（`c0873d88e5f1`、`d45d114d1753`）、`cron/shared/intel/` 狀態、workspace/opc-deploy docs、field-notes case 與 playbook 0054。
