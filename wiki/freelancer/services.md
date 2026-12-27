@@ -16,15 +16,35 @@ Do not store real secrets, tokens, passwords, or private service credentials.
 
 ### 定向情報推送 (job_id: 91d908e7d563)
 
-- **類型**：定時情報掃描與推送（cron job）
-- **頻率**：每 90 分鐘
-- **狀態**：active（2026-12-13 校正）
+- **類型**：定時情報掃描與分流（cron job；FTW / Digest / Disposal 新流程只套用本 job）
+- **頻率**：每 3 小時（2026-12-27 由 90 分鐘調整）
+- **狀態**：active（2026-12-27 新流程）
 - **建立日期**：2026-06-17
-- **掃描範圍**：HN front page、RSS、llama.cpp / MCP SDK / Ollama releases（由 coordinator→researcher 執行）
-- **路由**：`[cron-route: coordinator]`；secretary 只建 P、不自己掃描；watchlist 命中再建 P2 深研
-- **推送規則**：每次只推一件最值得知道的事；沒有值得推的完全靜默（不發「今日無重大變化」）；不重複 seen_items 事件；深夜非緊急不吵
-- **狀態追蹤**：`/home/eye/workspace-hermes/cron/jobs/91d908e7d563/state/state.json`（run_count / pushed_count / elapsed / tools_used / seen_items）；已推台账同目錄 `pushed_items.json`
-- **交付目標**：P/M notify 回報至 Feishu；watchlist 未命中時由 secretary 推送一則
+- **掃描範圍**：HN front page、RSS、llama.cpp / MCP SDK / Ollama releases；另做 FTW 定向探測（Hugging Face / GitHub / RSS / URL）
+- **路由**：`[cron-route: coordinator]`；secretary 只建 P、不自己掃描；M 完成後以 `intel_store.py intake` 分流
+- **分流**：FTW 命中 → 即時 P2／報告；watchlist 命中 → Digest（D0；自動 P2）；Digest 已有且 material update → 更新 P2；其餘 → Disposal
+- **Digest**：`cron/shared/intel/digest-list.json`；D0+72h → Disposal；每日 **07:00 / 19:00** 全 active 推送（不設 5 條上限）
+- **Disposal**：`cron/shared/intel/disposal-list.json`；30 天 dedup memory；`keep=true` 除外
+- **FTW**：`cron/shared/intel/fast-track-watchlist.json`；主人額外指定、預設 30 天；不新增 cron；命中即時 P2，處理完自動 Disposal
+- **主人回覆**：閱／已閱、已閱 N、深研 N、保留 N、忽略 N、已處理 N
+- **狀態追蹤**：`cron/jobs/91d908e7d563/state/state.json`（舊 seen_items 參考）；新狀態在 `cron/shared/intel/`
+- **退役**：`pushed_items.json`、`auto_routing_pending.json`、fallback queue、繁中後置過濾器（4e1a）、Fallback Digest Queue（f1d）均已退役；舊 173 條 fallback 轉 Disposal metadata
+
+### Digest Push (91d) 07/19 (job_id: c0873d88e5f1)
+
+- **頻率**：每日 07:00 / 19:00（no-agent `digest_push.py`）
+- **內容**：全部 active Digest；更新 `notified_at`／`notification_count`，但不改 D0
+
+### Auto investigation expiry (3d) (job_id: d45d114d1753)
+
+- **頻率**：每日 04:00（no-agent `auto_retention_3d.py`）
+- **內容**：>3 天自動調查 sessions／eval 報告／work candidates；`.keep` 或 pinned 保護；不動 owner chat、Disposal metadata、`hermes-session-archive`
+
+### 其他 cron
+
+- `81910c46118d` cron-watchdog-91d：每 30 分鐘，健康時靜默、失敗才告警
+- `c0921a907465` max_tokens 截斷監測：每日 09:00；gufo-35b 上游 max_output=131072；legacy `agent.max_tokens` 已移除
+- `4e1a92d56868` 繁中後置過濾器、`f1d2e3a4b5c6` Fallback Digest Queue：paused／退役
 
 ---
 

@@ -21,16 +21,16 @@ Do not store passwords, API keys, tokens, private keys, database credentials, or
 | Hermes | v1.1.1（`4f19896848cf`） |
 | 主模型 | `gufo-35b` @ LiteLLM `http://<LAN-IP>:1235/v1` |
 | Context | `524288` |
-| Gufo 35b | 6 sessions × 524,288；`MAX_TOKENS=131072`；MTP；reasoning low |
+| Gufo 35b | 6 sessions × 524,288；上游 `max_output=131072`（Hermes v1.1.1 不送 client output cap）；MTP；reasoning low |
 | Gufo 27b | 1 × 262,144；**按需**，不隨 `service up` 啟動 |
 | OpenViking | v0.6.0；Hermes plugin/bridge 3.0.7；8 named profiles；default built-in；MCP 18 tools；`vlm=gufo-35b`、`max_concurrent=2`、`max_tokens=131072`；idle extraction 開啟 |
 | llama-embed | bge-m3 b13719（1934）；Qwen3-VL 2B（1935）與模型檔已於 2026-12-20 退役 |
 | 基本 slot | S1 secretary、S2 coordinator、S3–S4 leaf（上限 2） |
 | 溢出 slot | S5–S6：例外／4 slot 滿載時的原生壓縮 |
 | Kanban | `max_in_progress=3`；leaf `per_profile=2`；coordinator/secretary 1；`children=1`；tick 30 |
-| max_tokens | 多數 profile 65,536；runes-holder/aeon-builder 32,768；opencode 65,536 |
+| max_tokens | legacy `agent.max_tokens` 已移除（Hermes 不讀）；上游 gufo-35b `max_output=131072`；監測改看 `finish_reason='length'` |
 | 壓縮 | `threshold=0.75`；executor 寫死 4（不可主動控制） |
-| Cron | secretary 6 active；default/global 只有 no-agent watchdog |
+| Cron | secretary 5 active（91d、watchdog、max_tokens、Digest Push、Auto expiry 3d）＋ default/global no-agent watchdog；舊 filter／fallback digest paused 退役 |
 
 **記憶體**：35b 6×512K 峰值 77.1 GiB GTT；+27b 常駐 105.6 GiB、MemAvail 4.1 GiB → 27b 不常駐。
 

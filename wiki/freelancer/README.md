@@ -46,3 +46,4 @@ Milestone files such as `verification-m*.md` are development / release evidence 
 
 - 2026-06-17: Removed active OPC workspace overlay references from the runtime workspace README after the mainline returned to the single-agent / agent-agnostic baseline.
 - 2026-12-13: Restore OPC 8-profile architecture references; add `opc/` namespace and memory boundaries.
+- 2026-12-27: 91d intel flow (FTW / Digest / Disposal; 3h scan; 07:00/19:00 digest; 3d/30d TTL); legacy filter/fallback retired. Details in `decisions.md` and `services.md`.

@@ -95,3 +95,23 @@ Use short dated entries with context, decision, rationale, and impact.
 **2026-12-17 16:10 — 非 final 外送通道也要靜默：** 截圖證明只讓 assistant final 回 `[SILENT]` 不夠；owner chat 仍收到 kanban notifier 的 M 卡 ping／附件、gateway tool progress、interim assistant narrative、long-running status 與 gateway restart notice。已關閉：`display.streaming=false`、`display.interim_assistant_messages=false`、`display.tool_progress="off"`、`display.long_running_notifications=false`、`kanban.auto_subscribe_on_create=false`、`feishu.gateway_restart_notification=false`；刪除既有 168 筆 `kanban_notify_subs`（無 active task），未來 M 只用 `wake`，P/W 不訂閱 owner chat。Secretary final 才是唯一向上交付；M 結果／附件／工具進度皆不是交付。
 
 **2026-12-17 16:30–17:00 — all-profile owner gate rollout：** Secretary/coordinator SOUL/skills 已更新；六個 worker SOUL（researcher、opencode-researcher、builder、aeon-builder、writer、runes-holder）加上「board 是唯一交付；owner chat 只收 secretary final；P/W/M/R 卡通知、tool progress、interim narration、streaming、startup notice 都不是交付；不要建立 owner chat subscription」。根目錄 `AGENTS.md` 新增 Owner-facing delivery gate。技能：`kanban-chain-monitoring`、`cron-shared-rules`、`cron-prompt-templates`、`cron-job-builder`、`rocm`、`hermes-upgrade-verify`（v1.4.2）與 coordinator `chain-protocol` 同步。實測 16:17 M 卡 `t_d1ece59f` 訂閱為 `wake` only，無 P/W 訂閱；非 wake 訂閱 0。Gateway 重啟後 M 卡 ping 與 startup notice 均未外送。
+
+## 2026-12-27 — 91d 情報新流程：FTW / Digest / Disposal（只搭配 91d）
+
+**Status:** approved（owner direct，2026-12-27 多輪校準）
+
+**Context:** 舊 91d 是「watchlist 命中立即 P2；非 watchlist 高價值進 fallback queue（5 條/日）」。實際量測 fallback queue 173 條（117 pending、55 digested；36 digested >7d，最舊 pending 5.9d），而 digest 最多 5 條/日。主人先要求 7 天、再改 3 天自動 outdated，並指出「有價值但 2–3 天就自動忽視，7 天仍無需求就移除」；舊流程會讓大量 pending 在未出現前到期。另主人要求「額外關注即時響應清單」：對尚未發布、日期不確定的目標（如新模型）即時追蹤，不為每個目標新增 active cron。
+
+**Decision:**
+- **範圍限定**：FTW / Digest / Disposal 只搭配 job `91d908e7d563`；未來其他 cron job 除非主人特別指定，預設不混用。
+- **三角色**：active = 91d 每 **3h** 掃描；passive = Watchlist 命中只進 Digest（不 immediate）；semi-active = **Fast-Track Watchlist（FTW）**，主人額外指定、命中即時 P2／報告，不新增 cron。
+- **分流（1a–1d）**：Disposal 命中 → 丟棄；FTW 命中 → `ftw_hit`；Digest 已有 → D0 不變、只有 material update 才更新調查；watchlist 命中 → 新 Digest D0（自動 P2）；非 watchlist → Disposal。D0 永不因重複／更新／push 而改變。
+- **Digest**：D0+72h → Disposal；每日 **07:00 / 19:00** 推送全部 active（**不設 5 條上限**）；主人回覆 `閱`／`已閱`、`已閱 N`、`深研 N`、`保留 N`、`忽略 N`、`已處理 N`；無回覆到期進 Disposal。
+- **Disposal**：只存 dedup metadata；30 天 TTL（`keep=true` 不自動過期）；舊 fallback 173 條轉入。
+- **FTW**：預設 30 天（可自訂 `expires_at`）；`fast_track_probe.py` 支援 Hugging Face / GitHub / RSS / URL；命中 → 即時 P2 → M2 報告 → 處理完自動 Disposal；到期／取消／保留亦進 Disposal。
+- **Auto retention**：自動調查 sessions／報告／work 檔 3 天 TTL；`pinned`／`.keep` 保護；owner chat、Disposal metadata、手動 `hermes-session-archive` 不動。
+- **退役**：`4e1a` 繁中後置過濾器、`f1d` Fallback Digest Queue paused；`pushed_items`、`auto_routing_pending`、fallback queue、3 天 91d 輸出保留退役；舊 >3d eval 報告 38 項先移 retired archive。
+- **max_tokens 校正**：Hermes v1.1.1 不讀 legacy `agent.max_tokens`；`gufo-35b` 上游 524288/131072；監測常數校正，legacy 設定移除。
+- **實測**：2026-12-27 16:58 新 prompt 建 P；17:40 M 完成；17:43 intake；19:00 Digest Push 實際送出一則（`notification_count=1`）；cron doctor 5 active 無誤。
+
+**Impact:** secretary SOUL/skills（`intel-91d-flow`）、91d prompt、cron jobs（`c0873d88e5f1`、`d45d114d1753`）、`cron/shared/intel/` 狀態、workspace/opc-deploy docs、field-notes case 與 playbook 0050。
