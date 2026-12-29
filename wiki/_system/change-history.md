@@ -151,3 +151,13 @@ DETAILS: Hermes Agent v1.1.1 (4f19896848cf); OpenViking v0.6.0 / plugin+bridge 3
 TYPE: POLICY_UPDATE
 PATH: wiki/freelancer/decisions.md, wiki/freelancer/services.md, wiki/freelancer/local-environment.md
 DETAILS: 91d intel flow only (job 91d908e7d563) moved to every 3h + FTW / Digest / Disposal: watchlist hits enter Digest (D0+72h, pushed 07:00/19:00 all-active, no 5-item cap); owner replies ack/research/keep/ignore/processed; non-watchlist -> Disposal 30d; FTW semi-active default 30d, immediate P2 on hit, no new cron, auto Disposal on fulfillment; auto investigation artifacts 3d TTL; fallback queue 173 migrated to Disposal; legacy filter 4e1a and fallback digest f1d paused/retired; pushed_items/auto_routing_pending retired; max_tokens corrected to upstream 512K/128K and legacy agent.max_tokens removed. Live 2026-12-27: M 17:40 -> intake 17:43 -> 19:00 digest push delivered.
+
+[2026-12-27 21:40 +0800]
+TYPE: POLICY_UPDATE
+PATH: wiki/freelancer/decisions.md, wiki/freelancer/services.md
+DETAILS: 91d ownership corrected (A): M/M2 wake handled by main secretary; 91d cron only builds scan P. Owner-facing silent guard patch for internal notification/machinery turns (human exact-only; 36 tests; 19:56 live exact [SILENT]). FTW state-machine/probe fixes; cron-health-watchdog replaces 91d-only watchdog; Digest Push/Auto retention/health watchdog failure_deliver=feishu; Digest Push multi-message guard. FTW one-shot live validation completed 21:34 (owner received report; FTW cleared).
+
+[2026-12-29 11:45 +0800]
+TYPE: POLICY_UPDATE
+PATH: wiki/freelancer/decisions.md, wiki/freelancer/services.md
+DETAILS: Default kanban-report-watchdog corrected: dependency-gated todo/ready (M waiting on running W) is no longer reported as coordinator queue; 08:25 false positive traced to W taking 15m54s; 11:25 live silent. Current state 12-29 11:35: Digest 3 active (2 completed, 1 investigating), Disposal 227, FTW 0; Digest auto P2 live verified by 12-28 reports.

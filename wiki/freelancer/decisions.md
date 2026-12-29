@@ -115,3 +115,20 @@ Use short dated entries with context, decision, rationale, and impact.
 - **實測**：2026-12-27 16:58 新 prompt 建 P；17:40 M 完成；17:43 intake；19:00 Digest Push 實際送出一則（`notification_count=1`）；cron doctor 5 active 無誤。
 
 **Impact:** secretary SOUL/skills（`intel-91d-flow`）、91d prompt、cron jobs（`c0873d88e5f1`、`d45d114d1753`）、`cron/shared/intel/` 狀態、workspace/opc-deploy docs、field-notes case 與 playbook 0054。
+
+## 2026-12-27 晚間–12-29 — 91d ownership 校正、silent guard、FTW live 與 watchdog 修正
+
+**Status:** approved（owner direct；2026-12-27 晚間上線，2026-12-29 補 dependency-gating 修正）
+
+**Context:** 新流程初期文件把 M/M2 handler 寫在 91d cron，但實際 M/M2 wake 進主 secretary owner chat session；91d `deliver=local` 無法交付 immediate。主 secretary 在 M wake 後曾送出「內部摘要 + `[SILENT]`」，gateway 仍外送 482/418 chars。12-29 又觀察到 default `kanban-report-watchdog` 把等待 running W 的 M 誤報為 coordinator 排隊。
+
+**Decision:**
+- **Ownership（A 方案）**：M/M2 wake 由**主 secretary**處理：`intel_store.py intake`、建 P2、FTW immediate 交付、Digest attach／dispose。**91d cron 只負責每 3h 建 P 派掃描**；不 intake、不建 P2、不送 Digest。P body 必須保留 M→secretary handoff。
+- **Owner-facing silent guard**：gateway 對 internal notification／machinery turn 使用寬鬆 `is_autonomous_silence_response()`；human turn 維持 exact-only。內部註記 + `[SILENT]` 不外送；36 tests passed；19:56 live 精確 `[SILENT]`；patch：`hermes-agent-opc-deploy/patches/silent-guard-internal-wake-20261227.patch`。
+- **FTW 修正**：同一 FTW 只留一個 active hit；`hit`/`researching` 也會到期；晚到 M2 fulfill 沿用既有 Disposal；probe 加 RSS/URL freshness；`intake` 支援 `body_snippet` fallback；watchlist 載入失敗 fail-loud。
+- **健康監控／失敗告警**：`81910c46118d` 改名 `cron-health-watchdog`，監控 91d／Digest Push／Auto retention、stale execution、逾期排程與 watchlist/intel JSON；Digest Push／Auto retention／health watchdog 的 `failure_deliver=feishu`。Digest Push 加 `MAX_MESSAGE_CHARS=3800` 分批保護。
+- **FTW live（12-27 21:34）**：CNN one-shot target 經 91d → probe → M intake → P2 → M2 → fulfill → owner 即時報告全鏈完成；FTW 清空。Digest 自動 P2 已於 12-28 產生兩份報告。
+- **Watchdog 修正（12-29）**：default `kanban-report-watchdog` 不再把 dependency-gated 的 M（等 running W）當成 coordinator 排隊；只對可 claim 或 running 卡做 digest；測試＋11:25 live silent。
+- **現行狀態（12-29 11:35）**：Digest 3 active（2 completed／1 investigating）、Disposal 227、FTW 0；secretary 5 active＋default kanban watchdog。
+
+**Impact:** `intel-91d-flow` skill、secretary/coordinator SOUL、91d prompt、`cron_health_watchdog.py`、`kanban_report_watchdog.py`、gateway patch、workspace/opc-deploy 文件、field-notes 新 case。

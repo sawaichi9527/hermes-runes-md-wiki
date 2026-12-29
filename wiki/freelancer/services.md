@@ -21,29 +21,31 @@ Do not store real secrets, tokens, passwords, or private service credentials.
 - **狀態**：active（2026-12-27 新流程）
 - **建立日期**：2026-06-17
 - **掃描範圍**：HN front page、RSS、llama.cpp / MCP SDK / Ollama releases；另做 FTW 定向探測（Hugging Face / GitHub / RSS / URL）
-- **路由**：`[cron-route: coordinator]`；secretary 只建 P、不自己掃描；M 完成後以 `intel_store.py intake` 分流
+- **路由**：`[cron-route: coordinator]`；**91d cron 只建 P 派掃描**（不 intake、不建 P2）；M/M2 wake 進**主 secretary** owner chat session，由主 secretary 執行 `intel_store.py intake`、建 P2、FTW immediate 交付、Digest 寫回
+- **Owner-facing silent guard**：gateway 對 internal notification／machinery turn 使用寬鬆 `[SILENT]` 判斷；human turn 維持 exact-only；2026-12-27 晚間 36 tests passed，19:56 live 驗證
 - **分流**：FTW 命中 → 即時 P2／報告；watchlist 命中 → Digest（D0；自動 P2）；Digest 已有且 material update → 更新 P2；其餘 → Disposal
-- **Digest**：`cron/shared/intel/digest-list.json`；D0+72h → Disposal；每日 **07:00 / 19:00** 全 active 推送（不設 5 條上限）
+- **Digest**：`cron/shared/intel/digest-list.json`；D0+72h → Disposal；每日 **07:00 / 19:00** 全 active 推送（不設 5 條上限；>3800 字自動分批）
 - **Disposal**：`cron/shared/intel/disposal-list.json`；30 天 dedup memory；`keep=true` 除外
-- **FTW**：`cron/shared/intel/fast-track-watchlist.json`；主人額外指定、預設 30 天；不新增 cron；命中即時 P2，處理完自動 Disposal
+- **FTW**：`cron/shared/intel/fast-track-watchlist.json`；主人額外指定、預設 30 天；不新增 cron；命中即時 P2，處理完自動 Disposal；2026-12-27 21:34 live 全鏈驗證完成
 - **主人回覆**：閱／已閱、已閱 N、深研 N、保留 N、忽略 N、已處理 N
-- **狀態追蹤**：`cron/jobs/91d908e7d563/state/state.json`（舊 seen_items 參考）；新狀態在 `cron/shared/intel/`
+- **狀態追蹤**：`cron/shared/intel/`；截至 2026-12-29 11:35：Digest 3 active（2 completed、1 investigating）、Disposal 227、FTW 0
 - **退役**：`pushed_items.json`、`auto_routing_pending.json`、fallback queue、繁中後置過濾器（4e1a）、Fallback Digest Queue（f1d）均已退役；舊 173 條 fallback 轉 Disposal metadata
 
 ### Digest Push (91d) 07/19 (job_id: c0873d88e5f1)
 
 - **頻率**：每日 07:00 / 19:00（no-agent `digest_push.py`）
-- **內容**：全部 active Digest；更新 `notified_at`／`notification_count`，但不改 D0
+- **內容**：全部 active Digest；更新 `notified_at`／`notification_count`，但不改 D0；`failure_deliver=feishu`；`MAX_MESSAGE_CHARS=3800`
 
 ### Auto investigation expiry (3d) (job_id: d45d114d1753)
 
 - **頻率**：每日 04:00（no-agent `auto_retention_3d.py`）
-- **內容**：>3 天自動調查 sessions／eval 報告／work candidates；`.keep` 或 pinned 保護；不動 owner chat、Disposal metadata、`hermes-session-archive`
+- **內容**：>3 天自動調查 sessions／eval 報告／work candidates；`.keep` 或 pinned 保護；不動 owner chat、Disposal metadata、`hermes-session-archive`；`failure_deliver=feishu`
 
 ### 其他 cron
 
-- `81910c46118d` cron-watchdog-91d：每 30 分鐘，健康時靜默、失敗才告警
+- `81910c46118d` cron-health-watchdog：每 30 分鐘，檢查 91d／Digest Push／Auto retention 狀態、stale execution、逾期排程、watchlist/intel JSON；健康時靜默，`failure_deliver=feishu`
 - `c0921a907465` max_tokens 截斷監測：每日 09:00；gufo-35b 上游 max_output=131072；legacy `agent.max_tokens` 已移除
+- `a323c2a3be84` default kanban-report-watchdog：每 5 分鐘；board stale／blocked／recovery／progress digest；2026-12-29 修正 dependency-gated M 被誤報為 coordinator 排隊
 - `4e1a92d56868` 繁中後置過濾器、`f1d2e3a4b5c6` Fallback Digest Queue：paused／退役
 
 ---
